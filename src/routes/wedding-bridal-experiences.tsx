@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import hero from "@/assets/wedding-hero.jpg.asset.json";
 import bridal from "@/assets/bridal-blessing.jpg.asset.json";
 import couples from "@/assets/couples-connection.jpg.asset.json";
-import morning from "@/assets/wedding-morning.jpg.asset.json";
-import bachelorette from "@/assets/bachelorette-wellness.jpg.asset.json";
+import morning from "@/assets/wedding-morning-natural.jpg.asset.json";
+import bachelorette from "@/assets/bachelorette-met.jpg.asset.json";
 import bachelor from "@/assets/bachelor-breathwork.jpg.asset.json";
 import circle from "@/assets/mens-circle.jpg.asset.json";
 import reset from "@/assets/post-wedding-reset.jpg.asset.json";
@@ -58,7 +58,7 @@ const experiences = [
   {
     title: "Bachelorette Wellness Experience", eyebrow: "Bachelorette wellness experiences",
     text: "An uplifting and meaningful alternative or addition to traditional bachelorette celebrations. Gather your closest friends for a heart-opening cacao ceremony and immersive sound bath.",
-    image: bachelorette.url, alt: "Friends relaxing together during a bachelorette crystal sound bath",
+    image: bachelorette.url, alt: "Met Salih playing crystal singing bowls for friends during a bachelorette sound bath",
   },
   {
     title: "Bachelor Breathwork Experience", eyebrow: "Bachelor party breathwork",
