@@ -8,6 +8,8 @@ export const Route = createFileRoute("/reviews")({
       { name: "description", content: "Read client reviews for Mehtap at Iridescence Healing - Reiki, sound healing, breathwork and intuitive energy sessions in uptown New Orleans." },
       { property: "og:title", content: "Client Reviews — Iridescence Healing" },
       { property: "og:description", content: "Stories from clients who have experienced Reiki, sound healing and intuitive guidance with Mehtap in New Orleans." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Reviews,

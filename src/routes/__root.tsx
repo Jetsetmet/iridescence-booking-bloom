@@ -88,8 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Iridescence Healing — Reiki & Sound Healing, New Orleans" },
       { name: "twitter:description", content: "Reiki, sound healing, cacao, breathwork and intuitive energy guidance with Met in New Orleans. Book in-person or virtual sessions." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c92fe2b4-5929-496f-a847-38ea48ee2fa2/id-preview-5525eb87--deb780b1-75ae-489c-aa24-abec8fc6ac34.lovable.app-1781153739216.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c92fe2b4-5929-496f-a847-38ea48ee2fa2/id-preview-5525eb87--deb780b1-75ae-489c-aa24-abec8fc6ac34.lovable.app-1781153739216.png" },
     ],
     links: [
       {

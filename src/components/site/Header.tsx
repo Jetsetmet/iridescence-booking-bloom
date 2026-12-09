@@ -22,6 +22,7 @@ const nav: ReadonlyArray<NavItem> = [
     ],
   },
   { to: "/experience-design", label: "Experience Design" },
+  { to: "/wedding-bridal-experiences", label: "Wedding & Bridal Experiences" },
   { to: "/retreats", label: "Retreats" },
   { to: "/events", label: "Events" },
 ];
@@ -43,7 +44,7 @@ export function Header() {
           <span className="font-display text-lg tracking-wide">Iridescence Healing</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-sm">
+        <nav className="hidden min-[1380px]:flex items-center gap-5 text-sm">
           {nav.map((n) =>
             n.children ? (
               <div key={n.label} className="relative group">
@@ -95,7 +96,7 @@ export function Header() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden p-2 -mr-2 text-foreground"
+          className="min-[1380px]:hidden p-2 -mr-2 text-foreground"
           aria-label="Toggle menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -103,7 +104,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur">
+        <div className="min-[1380px]:hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-border/60 bg-background/95 backdrop-blur">
           <nav className="flex flex-col p-5 gap-3 text-base">
             {nav.map((n) =>
               n.children ? (

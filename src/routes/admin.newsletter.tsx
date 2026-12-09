@@ -12,6 +12,10 @@ export const Route = createFileRoute("/admin/newsletter")({
     meta: [
       { title: "Compose Newsletter | Iridescence Healing" },
       { name: "description", content: "Send a newsletter to your Mailchimp audience." },
+      { property: "og:title", content: "Compose Newsletter | Iridescence Healing" },
+      { property: "og:description", content: "Send a newsletter to your Mailchimp audience." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AdminNewsletter,

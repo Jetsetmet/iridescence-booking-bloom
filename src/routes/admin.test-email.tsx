@@ -11,6 +11,11 @@ export const Route = createFileRoute("/admin/test-email")({
     meta: [
       { title: "Send Test Email | Iridescence Healing" },
       { name: "robots", content: "noindex" },
+      { name: "description", content: "Preview a transactional email for Iridescence Healing." },
+      { property: "og:title", content: "Send Test Email | Iridescence Healing" },
+      { property: "og:description", content: "Preview a transactional email for Iridescence Healing." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AdminTestEmail,

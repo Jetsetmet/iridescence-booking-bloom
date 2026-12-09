@@ -14,6 +14,8 @@ export const Route = createFileRoute("/offerings")({
       { property: "og:title", content: "Healing Offerings in New Orleans | Iridescence Healing" },
       { property: "og:description", content: "A curated path of sacred practices held with Mehtap in uptown New Orleans." },
       { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/offerings" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/offerings" },

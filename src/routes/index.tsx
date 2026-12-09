@@ -20,7 +20,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Sound Healing New Orleans | Sound Bath & Reiki — Iridescence Healing" },
       { property: "og:description", content: "New Orleans' trusted Sound Healing, Sound Bath and Reiki practitioner. Crystal Reiki, cacao ceremonies, breathwork and intuitive guidance with Mehtap in uptown New Orleans." },
       { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/" },
-      { property: "og:image", content: heroImg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/" },

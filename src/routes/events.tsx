@@ -13,6 +13,8 @@ export const Route = createFileRoute("/events")({
       { property: "og:title", content: "Healing Events in New Orleans | Iridescence Healing" },
       { property: "og:description", content: "Full moon sound baths, cacao ceremonies and sunrise breathwork in New Orleans." },
       { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/events" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/events" },

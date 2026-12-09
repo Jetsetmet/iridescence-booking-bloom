@@ -14,7 +14,8 @@ export const Route = createFileRoute("/sound-healing-new-orleans")({
       { property: "og:title", content: "Sound Healing New Orleans — Iridescence Healing" },
       { property: "og:description", content: "432Hz crystal singing bowl sound healing and sound baths in New Orleans with Mehtap." },
       { property: "og:url", content: URL },
-      { property: "og:image", content: soundImg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [

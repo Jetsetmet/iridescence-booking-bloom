@@ -14,7 +14,8 @@ export const Route = createFileRoute("/sound-bath-new-orleans")({
       { property: "og:title", content: "Sound Bath New Orleans — Iridescence Healing" },
       { property: "og:description", content: "Crystal bowl sound baths in New Orleans — group, private, weddings and retreats." },
       { property: "og:url", content: URL },
-      { property: "og:image", content: soundImg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [

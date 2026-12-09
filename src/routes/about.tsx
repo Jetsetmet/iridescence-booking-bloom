@@ -10,7 +10,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About Mehtap — Reiki Master & Healer, New Orleans" },
       { property: "og:description", content: "Certified Reiki Master, sound healer and intuitive guide in uptown New Orleans." },
       { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/about" },
-      { property: "og:image", content: heroImg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/about" },

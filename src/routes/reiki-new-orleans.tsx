@@ -14,7 +14,8 @@ export const Route = createFileRoute("/reiki-new-orleans")({
       { property: "og:title", content: "Reiki New Orleans — Iridescence Healing" },
       { property: "og:description", content: "Crystal Reiki and energy healing in New Orleans with Reiki Master Mehtap." },
       { property: "og:url", content: URL },
-      { property: "og:image", content: reikiImg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [

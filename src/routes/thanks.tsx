@@ -2,7 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Triangle } from "lucide-react";
 
 export const Route = createFileRoute("/thanks")({
-  head: () => ({ meta: [{ title: "Thank you — Iridescence Healing" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Thank you — Iridescence Healing" }, { name: "robots", content: "noindex" },
+      { name: "description", content: "Thank you for contacting Iridescence Healing. Mehtap will be in touch about your request." },
+      { property: "og:title", content: "Thank you \u2014 Iridescence Healing" },
+      { property: "og:description", content: "Thank you for contacting Iridescence Healing. Mehtap will be in touch about your request." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: Thanks,
 });
 

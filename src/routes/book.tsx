@@ -32,6 +32,10 @@ export const Route = createFileRoute("/book")({
     meta: [
       { title: "Book a Session — Iridescence Healing" },
       { name: "description", content: "Reserve a private Reiki, sound bath, cacao ceremony, breath & yoga, virtual sessions, group sound healing or mentoring session with Mehtap in New Orleans." },
+      { property: "og:title", content: "Book a Session \u2014 Iridescence Healing" },
+      { property: "og:description", content: "Reserve a private Reiki, sound bath, cacao ceremony, breath & yoga, virtual sessions, group sound healing or mentoring session with Mehtap in New Orleans." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   validateSearch: searchSchema,

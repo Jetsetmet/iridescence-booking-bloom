@@ -8,6 +8,8 @@ export const Route = createFileRoute("/experience-design")({
       { name: "description", content: "Bespoke wellness experience design for hotels, retreats, luxury hospitality brands and spa destinations. Sound, breath, ritual and energy medicine woven into unforgettable guest journeys." },
       { property: "og:title", content: "Wellness Experience Design — Hospitality & Retreats" },
       { property: "og:description", content: "Bespoke wellness experiences for hotels, retreats and luxury hospitality brands." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ExperienceDesign,

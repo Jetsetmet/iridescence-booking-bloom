@@ -1,0 +1,2 @@
+# Architecture rules
+- Keep wedding experience content in its own file route and send guest and partner enquiries through the existing booking form with an event context; this preserves one enquiry delivery workflow.

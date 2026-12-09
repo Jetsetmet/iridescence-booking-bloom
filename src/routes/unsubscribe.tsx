@@ -7,6 +7,11 @@ export const Route = createFileRoute("/unsubscribe")({
     meta: [
       { title: "Unsubscribe — Iridescence Healing" },
       { name: "robots", content: "noindex" },
+      { name: "description", content: "Manage your Iridescence Healing email subscription." },
+      { property: "og:title", content: "Unsubscribe \u2014 Iridescence Healing" },
+      { property: "og:description", content: "Manage your Iridescence Healing email subscription." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Unsubscribe,

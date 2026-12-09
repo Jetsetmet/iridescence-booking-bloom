@@ -32,6 +32,7 @@ import { Route as SoundBathNewOrleansRouteImport } from './routes/sound-bath-new
 import { Route as SoundHealingNewOrleansRouteImport } from './routes/sound-healing-new-orleans'
 import { Route as ThanksRouteImport } from './routes/thanks'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as WeddingBridalExperiencesRouteImport } from './routes/wedding-bridal-experiences'
 import { Route as AdminNewsletterRouteImport } from './routes/admin.newsletter'
 import { Route as AdminTestEmailRouteImport } from './routes/admin.test-email'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
@@ -162,6 +163,12 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
   path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeddingBridalExperiencesRoute =
+  WeddingBridalExperiencesRouteImport.update({
+    id: '/wedding-bridal-experiences',
+    path: '/wedding-bridal-experiences',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminNewsletterRoute = AdminNewsletterRouteImport.update({
   id: '/admin/newsletter',
   path: '/admin/newsletter',
@@ -263,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/sound-healing-new-orleans': typeof SoundHealingNewOrleansRoute
   '/thanks': typeof ThanksRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-bridal-experiences': typeof WeddingBridalExperiencesRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin/test-email': typeof AdminTestEmailRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -302,6 +310,7 @@ export interface FileRoutesByTo {
   '/sound-healing-new-orleans': typeof SoundHealingNewOrleansRoute
   '/thanks': typeof ThanksRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-bridal-experiences': typeof WeddingBridalExperiencesRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin/test-email': typeof AdminTestEmailRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -342,6 +351,7 @@ export interface FileRoutesById {
   '/sound-healing-new-orleans': typeof SoundHealingNewOrleansRoute
   '/thanks': typeof ThanksRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-bridal-experiences': typeof WeddingBridalExperiencesRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin/test-email': typeof AdminTestEmailRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/sound-healing-new-orleans'
     | '/thanks'
     | '/unsubscribe'
+    | '/wedding-bridal-experiences'
     | '/admin/newsletter'
     | '/admin/test-email'
     | '/email/unsubscribe'
@@ -422,6 +433,7 @@ export interface FileRouteTypes {
     | '/sound-healing-new-orleans'
     | '/thanks'
     | '/unsubscribe'
+    | '/wedding-bridal-experiences'
     | '/admin/newsletter'
     | '/admin/test-email'
     | '/email/unsubscribe'
@@ -461,6 +473,7 @@ export interface FileRouteTypes {
     | '/sound-healing-new-orleans'
     | '/thanks'
     | '/unsubscribe'
+    | '/wedding-bridal-experiences'
     | '/admin/newsletter'
     | '/admin/test-email'
     | '/email/unsubscribe'
@@ -501,6 +514,7 @@ export interface RootRouteChildren {
   SoundHealingNewOrleansRoute: typeof SoundHealingNewOrleansRoute
   ThanksRoute: typeof ThanksRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  WeddingBridalExperiencesRoute: typeof WeddingBridalExperiencesRoute
   AdminNewsletterRoute: typeof AdminNewsletterRoute
   AdminTestEmailRoute: typeof AdminTestEmailRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
@@ -680,6 +694,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wedding-bridal-experiences': {
+      id: '/wedding-bridal-experiences'
+      path: '/wedding-bridal-experiences'
+      fullPath: '/wedding-bridal-experiences'
+      preLoaderRoute: typeof WeddingBridalExperiencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/newsletter': {
       id: '/admin/newsletter'
       path: '/admin/newsletter'
@@ -805,6 +826,7 @@ const rootRouteChildren: RootRouteChildren = {
   SoundHealingNewOrleansRoute: SoundHealingNewOrleansRoute,
   ThanksRoute: ThanksRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  WeddingBridalExperiencesRoute: WeddingBridalExperiencesRoute,
   AdminNewsletterRoute: AdminNewsletterRoute,
   AdminTestEmailRoute: AdminTestEmailRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
