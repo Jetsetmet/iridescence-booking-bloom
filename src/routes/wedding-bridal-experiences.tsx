@@ -5,7 +5,7 @@ import hero from "@/assets/wedding-hero.jpg.asset.json";
 import bridal from "@/assets/bridal-blessing.jpg.asset.json";
 import couples from "@/assets/couples-connection.jpg.asset.json";
 import morning from "@/assets/wedding-morning-natural.jpg.asset.json";
-import bachelorette from "@/assets/bachelorette-met.jpg.asset.json";
+import bachelorette from "@/assets/bachelorette-varied-expressions.jpg.asset.json";
 import bachelor from "@/assets/bachelor-breathwork.jpg.asset.json";
 import circle from "@/assets/mens-circle.jpg.asset.json";
 import reset from "@/assets/post-wedding-reset.jpg.asset.json";
