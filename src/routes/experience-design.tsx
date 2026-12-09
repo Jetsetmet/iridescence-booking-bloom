@@ -1,17 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Triangle, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/experience-design")({
-  head: () => ({
-    meta: [
-      { title: "Wellness Experience Design — Hospitality & Retreats | Iridescence Healing" },
-      { name: "description", content: "Bespoke wellness experience design for hotels, retreats, luxury hospitality brands and spa destinations. Sound, breath, ritual and energy medicine woven into unforgettable guest journeys." },
-      { property: "og:title", content: "Wellness Experience Design — Hospitality & Retreats" },
-      { property: "og:description", content: "Bespoke wellness experiences for hotels, retreats and luxury hospitality brands." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/experience-design"),
   component: ExperienceDesign,
 });
 

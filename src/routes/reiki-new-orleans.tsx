@@ -1,38 +1,12 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import reikiImg from "@/assets/reiki-hands.jpg";
 import { ArrowRight } from "lucide-react";
 import { SQUARE_URL } from "@/lib/booking";
 
-const URL = "https://iridescence-booking-bloom.lovable.app/reiki-new-orleans";
 
 export const Route = createFileRoute("/reiki-new-orleans")({
-  head: () => ({
-    meta: [
-      { title: "Reiki New Orleans — Crystal Reiki Master Mehtap | Iridescence Healing" },
-      { name: "description", content: "Reiki in New Orleans with Master practitioner Mehtap. Crystal Reiki, chakra balancing and energy healing — 17+ years of experience in uptown New Orleans. Book today." },
-      { name: "keywords", content: "Reiki New Orleans, Reiki Master New Orleans, crystal Reiki New Orleans, energy healing New Orleans, chakra healing New Orleans" },
-      { property: "og:title", content: "Reiki New Orleans — Iridescence Healing" },
-      { property: "og:description", content: "Crystal Reiki and energy healing in New Orleans with Reiki Master Mehtap." },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Reiki New Orleans",
-          serviceType: "Reiki",
-          areaServed: { "@type": "City", name: "New Orleans" },
-          provider: { "@type": "LocalBusiness", name: "Iridescence Healing", address: { "@type": "PostalAddress", addressLocality: "New Orleans", addressRegion: "LA", addressCountry: "US" } },
-          url: URL,
-        }),
-      },
-    ],
-  }),
+  head: () => pageHead("/reiki-new-orleans"),
   component: Page,
 });
 

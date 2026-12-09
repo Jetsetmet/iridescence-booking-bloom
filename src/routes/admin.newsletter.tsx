@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -8,16 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/admin/newsletter")({
-  head: () => ({
-    meta: [
-      { title: "Compose Newsletter | Iridescence Healing" },
-      { name: "description", content: "Send a newsletter to your Mailchimp audience." },
-      { property: "og:title", content: "Compose Newsletter | Iridescence Healing" },
-      { property: "og:description", content: "Send a newsletter to your Mailchimp audience." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/admin/newsletter"),
   component: AdminNewsletter,
 });
 

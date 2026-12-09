@@ -14,3 +14,7 @@
 - [x] Merge Alaçatı intro/poster into the same box as investment + itinerary (dividers between parts).
 - [x] Wire Alaçatı "Pay deposit" button to Stripe payment link https://buy.stripe.com/7sY7sM2FUflS9bgda71Jm0r (price price_1UWgzeLbf1OHiEbMR3KnDwTZ).
 - [x] Send Met a copy of every customer booking confirmation email (met@iridescencehealing.com).
+
+- [x] Audit all existing public pages and research service keywords without visible changes.
+- [x] Implement per-page metadata, business/service/event/product schema, sitemap and crawl directives.
+- [x] Verify preservation, sitemap, SEO and existing booking/enquiry navigation; deliver complete report.

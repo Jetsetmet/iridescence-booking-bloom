@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,35 +9,10 @@ import bachelorette from "@/assets/bachelorette-candlelit-circle.jpg.asset.json"
 import bachelor from "@/assets/bachelor-breathwork.jpg.asset.json";
 import reset from "@/assets/post-wedding-reset.jpg.asset.json";
 
-const title = "Wedding & Bridal Wellness Experiences New Orleans | Iridescence Healing";
-const description = "Bespoke wedding wellness experiences in New Orleans, including bridal sound baths, couples' cacao ceremonies, bachelor breathwork, men's circles and wedding yoga.";
 const assetUrl = (asset: { url: string }) => new URL(asset.url, "https://iridescence-booking-bloom.lovable.app").href;
-const pageUrl = "https://iridescence-booking-bloom.lovable.app/wedding-bridal-experiences";
 
 export const Route = createFileRoute("/wedding-bridal-experiences")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: pageUrl },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: assetUrl(hero) },
-      { name: "twitter:image", content: assetUrl(hero) },
-    ],
-    links: [{ rel: "canonical", href: pageUrl }],
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Service",
-        name: "Wedding & Bridal Experiences", serviceType: "Wedding wellness",
-        description, url: pageUrl, areaServed: { "@type": "City", name: "New Orleans" },
-        provider: { "@type": "LocalBusiness", name: "Iridescence Healing", url: "https://iridescence-booking-bloom.lovable.app" },
-      }),
-    }],
-  }),
+  head: () => pageHead("/wedding-bridal-experiences", { image: assetUrl(hero) }),
   component: WeddingBridalExperiences,
 });
 

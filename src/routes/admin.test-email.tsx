@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -7,17 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/admin/test-email")({
-  head: () => ({
-    meta: [
-      { title: "Send Test Email | Iridescence Healing" },
-      { name: "robots", content: "noindex" },
-      { name: "description", content: "Preview a transactional email for Iridescence Healing." },
-      { property: "og:title", content: "Send Test Email | Iridescence Healing" },
-      { property: "og:description", content: "Preview a transactional email for Iridescence Healing." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/admin/test-email"),
   component: AdminTestEmail,
 });
 

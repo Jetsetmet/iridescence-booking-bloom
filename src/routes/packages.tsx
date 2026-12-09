@@ -1,19 +1,11 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import packagesImg from "@/assets/flower-of-life-blue.jpg";
 import { ArrowRight, Triangle } from "lucide-react";
 import { SQUARE_URL } from "@/lib/booking";
 
 export const Route = createFileRoute("/packages")({
-  head: () => ({
-    meta: [
-      { title: "Session Packages — In Person & Virtual" },
-      { name: "description", content: "Bundled healing session packages with a 10% discount — held in person in uptown New Orleans or virtually from anywhere." },
-      { property: "og:title", content: "Session Packages — Iridescence Healing" },
-      { property: "og:description", content: "Commit to your practice with discounted bundles." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/packages"),
   component: Packages,
 });
 

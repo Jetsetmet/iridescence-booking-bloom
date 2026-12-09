@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { submitQuizRequest } from "@/lib/funnel-api";
@@ -6,16 +7,7 @@ import { ArrowRight, ArrowLeft, Loader2, Triangle } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/quiz")({
-  head: () => ({
-    meta: [
-      { title: "Find Your Path — Iridescence Healing Quiz" },
-      { name: "description", content: "A 60-second quiz to discover which healing practice is calling you — Reiki, sound, cacao, breathwork or mentoring." },
-      { property: "og:title", content: "Find Your Path \u2014 Iridescence Healing Quiz" },
-      { property: "og:description", content: "A 60-second quiz to discover which healing practice is calling you \u2014 Reiki, sound, cacao, breathwork or mentoring." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/quiz"),
   component: Quiz,
 });
 

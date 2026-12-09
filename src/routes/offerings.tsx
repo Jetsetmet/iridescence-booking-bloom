@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import reikiImg from "@/assets/reiki-hands.jpg";
 import cacaoImg from "@/assets/cacao-ceremony.jpg";
@@ -7,20 +8,7 @@ import resonanceImg from "@/assets/resonance-reset.jpeg";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/offerings")({
-  head: () => ({
-    meta: [
-      { title: "Healing Offerings in New Orleans | Iridescence Healing" },
-      { name: "description", content: "Explore Iridescence Healing offerings: Crystal Reiki, sound baths, cacao ceremonies, breath & yoga, self-love mentoring, session packages and retreats." },
-      { property: "og:title", content: "Healing Offerings in New Orleans | Iridescence Healing" },
-      { property: "og:description", content: "A curated path of sacred practices held with Mehtap in uptown New Orleans." },
-      { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/offerings" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/offerings" },
-    ],
-  }),
+  head: () => pageHead("/offerings"),
   component: Offerings,
 });
 

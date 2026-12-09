@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Triangle, Heart, Quote } from "lucide-react";
 import heroImg from "@/assets/self-love.jpg";
@@ -6,16 +7,7 @@ const MENTORING_URL =
   "https://book.squareup.com/appointments/375ed9f0-ab7e-432c-a72d-65545ae811a5/location/8Z003QJZ46SBG/services/FZNMS3R4HBRDN6AUE3PW3MEQ";
 
 export const Route = createFileRoute("/self-love-mentoring")({
-  head: () => ({
-    meta: [
-      { title: "Self-Love Mentoring — Iridescence Healing New Orleans" },
-      { name: "description", content: "A six-week self-love mentoring journey with Met — align with your soul's purpose, release limiting beliefs and step into clarity and empowerment. In person in New Orleans or via Zoom." },
-      { property: "og:title", content: "Six-Week Self-Love Mentoring with Met" },
-      { property: "og:description", content: "A devotional mentorship to reclaim your wholeness, intuition and inner power." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/self-love-mentoring"),
   component: SelfLoveMentoring,
 });
 

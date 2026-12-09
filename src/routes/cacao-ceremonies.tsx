@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Triangle, Sparkles, Heart, Loader2 } from "lucide-react";
@@ -10,16 +11,7 @@ import cacaoLogoImg from "@/assets/iridescence-cacao-logo.png";
 import iridescenceCacaoPhoto from "@/assets/iridescence-cacao-photo.jpg";
 
 export const Route = createFileRoute("/cacao-ceremonies")({
-  head: () => ({
-    meta: [
-      { title: "Cacao Ceremonies — Iridescence Healing New Orleans" },
-      { name: "description", content: "Heart-opening ceremonial cacao with Met in New Orleans — couples, group and retreat ceremonies, plus the Iridescence Cacao Starter Kit sourced from Costa Rica." },
-      { property: "og:title", content: "Cacao Ceremonies with Met — Iridescence Healing" },
-      { property: "og:description", content: "Ceremonial cacao from Costa Rica, woven with sound, breath and sacred ritual." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/cacao-ceremonies"),
   component: CacaoCeremonies,
 });
 

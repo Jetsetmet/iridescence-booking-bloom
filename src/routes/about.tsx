@@ -1,22 +1,10 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-meditation.jpg";
 import { Triangle, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Mehtap — Reiki Master & Healer, New Orleans" },
-      { name: "description", content: "Meet Mehtap — certified Reiki Master, sound healer, breathwork guide and intuitive energy practitioner in uptown New Orleans. 17+ years, 1000+ sessions." },
-      { property: "og:title", content: "About Mehtap — Reiki Master & Healer, New Orleans" },
-      { property: "og:description", content: "Certified Reiki Master, sound healer and intuitive guide in uptown New Orleans." },
-      { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/about" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/about" },
-    ],
-  }),
+  head: () => pageHead("/about"),
   component: About,
 });
 

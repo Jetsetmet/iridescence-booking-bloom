@@ -1,0 +1,544 @@
+{
+  "/": {
+    "title": "Reiki, Sound & Wellness in New Orleans | Iridescence Healing",
+    "description": "Private Reiki, sound healing, breathwork and cacao experiences with Met Salih in Uptown New Orleans. Explore sessions, ceremonies, events and retreats.",
+    "primaryKeyword": "Iridescence Healing New Orleans",
+    "secondaryKeywords": [
+      "holistic wellness New Orleans",
+      "private healing sessions",
+      "energy healing Uptown New Orleans"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/about": {
+    "title": "Met Salih, Reiki Master in New Orleans | Iridescence Healing",
+    "description": "Meet Mehtap (Met) Salih, Reiki Master, certified sound healer and yoga teacher. Explore her approach, qualifications and healing practice in New Orleans.",
+    "primaryKeyword": "Met Salih Reiki Master",
+    "secondaryKeywords": [
+      "Reiki practitioner New Orleans",
+      "certified sound healer",
+      "intuitive energy healing"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/offerings": {
+    "title": "Healing Sessions in New Orleans | Iridescence Healing",
+    "description": "Explore Reiki & Sound, The Resonance Reset, cacao ceremonies, breathwork, Kundalini yoga and six-week self-love mentoring with Met in New Orleans.",
+    "primaryKeyword": "healing sessions New Orleans",
+    "secondaryKeywords": [
+      "private wellness sessions",
+      "holistic healing experiences",
+      "New Orleans wellness offerings"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/crystal-reiki": {
+    "title": "Crystal Reiki & Sound Sessions | Iridescence Healing NOLA",
+    "description": "Private Crystal Reiki and sound sessions in Uptown New Orleans with Met. Explore chakra balancing, crystal bowls, student sessions and group venue bookings.",
+    "primaryKeyword": "Crystal Reiki New Orleans",
+    "secondaryKeywords": [
+      "Reiki and sound healing",
+      "chakra balancing New Orleans",
+      "private Reiki sessions",
+      "group sound healing"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Crystal Reiki and Sound"
+      },
+      {
+        "name": "Student Reiki Session",
+        "offers": [
+          {
+            "price": 110,
+            "description": "60-minute student session"
+          }
+        ]
+      },
+      {
+        "name": "Private Reiki & Sound Session",
+        "offers": [
+          {
+            "price": 130,
+            "description": "60-minute session"
+          },
+          {
+            "price": 170,
+            "description": "90-minute session"
+          }
+        ]
+      },
+      {
+        "name": "Group Reiki & Sound Booking",
+        "offers": [
+          {
+            "price": 140,
+            "description": "90-minute session, per person; up to 6, more on request"
+          }
+        ]
+      },
+      {
+        "name": "Retreat & Venue Sound Healing"
+      }
+    ]
+  },
+  "/reiki-new-orleans": {
+    "title": "Reiki New Orleans with Master Met Salih | Iridescence Healing",
+    "description": "Book Reiki in New Orleans with Reiki Master Met Salih. Intuitive energy work, crystals and chakra balancing in a quiet Uptown space, with virtual options.",
+    "primaryKeyword": "Reiki New Orleans",
+    "secondaryKeywords": [
+      "Reiki Master New Orleans",
+      "energy healing New Orleans",
+      "Reiki near me",
+      "intuitive Reiki"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Reiki"
+      }
+    ]
+  },
+  "/sound-healing-new-orleans": {
+    "title": "Sound Healing New Orleans | Iridescence Healing",
+    "description": "Explore sound healing in New Orleans with Met: crystal singing bowls, chimes, gongs and meditative sound journeys. Private sessions and group experiences.",
+    "primaryKeyword": "sound healing New Orleans",
+    "secondaryKeywords": [
+      "crystal singing bowl healing",
+      "private sound healing",
+      "sound healing near me"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Sound Healing"
+      }
+    ]
+  },
+  "/sound-bath-new-orleans": {
+    "title": "Sound Bath New Orleans | Private & Group | Iridescence Healing",
+    "description": "Private and group sound baths in New Orleans with crystal singing bowls. Explore sound bath experiences for couples, weddings, retreats and corporate groups.",
+    "primaryKeyword": "sound bath New Orleans",
+    "secondaryKeywords": [
+      "sound bath near me",
+      "private sound baths",
+      "group sound baths",
+      "corporate sound baths",
+      "couples sound healing"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Private Sound Baths"
+      },
+      {
+        "name": "Group Sound Baths"
+      },
+      {
+        "name": "Wedding Sound Baths"
+      },
+      {
+        "name": "Corporate Sound Baths"
+      }
+    ]
+  },
+  "/resonance-release": {
+    "title": "The Resonance Reset in New Orleans | Iridescence Healing",
+    "description": "The Resonance Reset is a private 90–120 minute experience weaving breathwork, sound, Reiki and intuitive somatic release with Met in New Orleans.",
+    "primaryKeyword": "The Resonance Reset",
+    "secondaryKeywords": [
+      "somatic breathwork New Orleans",
+      "intuitive somatic release",
+      "nervous system reset",
+      "mind-body wellness"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "The Resonance Reset",
+        "offers": [
+          {
+            "price": 240,
+            "description": "90–120 minute introductory session"
+          }
+        ]
+      },
+      {
+        "name": "The Resonance Reset — 3-session journey",
+        "offers": [
+          {
+            "price": 690,
+            "description": "3-session journey"
+          }
+        ]
+      }
+    ]
+  },
+  "/breath-yoga": {
+    "title": "Breathwork & Kundalini Yoga NOLA | Iridescence Healing",
+    "description": "Private breathwork, meditation and Kundalini yoga in New Orleans or online with Met. Explore 60- and 90-minute sessions and Saturday yoga at Spyre.",
+    "primaryKeyword": "breathwork New Orleans",
+    "secondaryKeywords": [
+      "Kundalini Yoga New Orleans",
+      "private yoga New Orleans",
+      "meditation New Orleans",
+      "private meditation",
+      "somatic breathwork",
+      "restorative yoga"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Private Breathwork & Yoga",
+        "offers": [
+          {
+            "price": 130,
+            "description": "60-minute session"
+          },
+          {
+            "price": 170,
+            "description": "90-minute session"
+          }
+        ]
+      },
+      {
+        "name": "Private Meditation"
+      },
+      {
+        "name": "Kundalini Yoga"
+      },
+      {
+        "name": "Group Breath & Yoga",
+        "offers": [
+          {
+            "price": 140,
+            "description": "90-minute session, per person; up to 6, more on request"
+          }
+        ]
+      },
+      {
+        "name": "Kundalini Yoga at Spyre"
+      }
+    ]
+  },
+  "/self-love-mentoring": {
+    "title": "Self-Love & Spiritual Mentoring | Iridescence Healing NOLA",
+    "description": "A six-week self-love mentoring journey with Met in New Orleans or on Zoom. Explore meditation, breathwork, personal growth and intuitive spiritual guidance.",
+    "primaryKeyword": "self-love mentorship",
+    "secondaryKeywords": [
+      "spiritual mentorship New Orleans",
+      "online spiritual mentorship",
+      "holistic wellness mentoring",
+      "personal growth mentorship"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Six-Week Self-Love Mentoring",
+        "offers": [
+          {
+            "price": 720,
+            "description": "Weekly sessions for six weeks, in person or Zoom"
+          }
+        ]
+      }
+    ]
+  },
+  "/cacao-ceremonies": {
+    "title": "Cacao Ceremonies & Cacao Kits | Iridescence Healing NOLA",
+    "description": "Explore couples and private cacao ceremonies in New Orleans with Met, plus the Iridescence Cacao Starter Kit: ceremonial cacao sourced from Costa Rica.",
+    "primaryKeyword": "cacao ceremony New Orleans",
+    "secondaryKeywords": [
+      "couples cacao ceremonies",
+      "private cacao ceremonies",
+      "ceremonial cacao for sale",
+      "Iridescence Cacao",
+      "heart-opening ceremonies"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Couples Cacao Ceremony",
+        "offers": [
+          {
+            "price": 390,
+            "description": "110-minute couples ceremony"
+          }
+        ]
+      },
+      {
+        "name": "Private Cacao Ceremonies"
+      },
+      {
+        "name": "Retreat Cacao Ceremonies"
+      }
+    ]
+  },
+  "/packages": {
+    "title": "Reiki & Wellness Session Packages | Iridescence Healing",
+    "description": "Book four-session Reiki, breath and sound packages with a 10% discount. Explore 60- and 90-minute sessions in Uptown New Orleans or virtually.",
+    "primaryKeyword": "wellness session packages New Orleans",
+    "secondaryKeywords": [
+      "Reiki packages",
+      "sound healing packages",
+      "virtual healing sessions"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Four 60-min Sessions",
+        "offers": [
+          {
+            "price": 468,
+            "description": "Four 60-minute sessions with a 10% discount"
+          }
+        ]
+      },
+      {
+        "name": "Four 90-min Sessions",
+        "offers": [
+          {
+            "price": 612,
+            "description": "Four 90-minute sessions with a 10% discount"
+          }
+        ]
+      },
+      {
+        "name": "Custom Package"
+      }
+    ]
+  },
+  "/experience-design": {
+    "title": "Wellness Experience Design | Iridescence Healing NOLA",
+    "description": "Bespoke wellness experience design for hotels, retreats and corporate teams. Met creates sound, breath and meditation experiences and hospitality programming.",
+    "primaryKeyword": "wellness experience design",
+    "secondaryKeywords": [
+      "hotel wellness experiences New Orleans",
+      "corporate wellness New Orleans",
+      "luxury wellness experiences",
+      "wellness concierge",
+      "guest journey development",
+      "private wellness gatherings"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Wellness Experience Design"
+      },
+      {
+        "name": "Guest Journey Development"
+      },
+      {
+        "name": "Signature Wellness Programming"
+      },
+      {
+        "name": "Luxury Hospitality Consulting"
+      },
+      {
+        "name": "Retreat Design & Facilitation"
+      },
+      {
+        "name": "Sound, Breath & Meditation Experiences"
+      },
+      {
+        "name": "Staff Training & Facilitation"
+      },
+      {
+        "name": "Creative Wellness Partnerships"
+      },
+      {
+        "name": "Corporate & Luxury Wellness Experiences"
+      }
+    ]
+  },
+  "/wedding-bridal-experiences": {
+    "title": "Wedding & Bridal Wellness NOLA | Iridescence Healing",
+    "description": "Wedding wellness in New Orleans: bridal blessings, bachelorette sound baths, couples cacao, bachelor breathwork, men’s circles and restorative wedding rituals.",
+    "primaryKeyword": "wedding wellness New Orleans",
+    "secondaryKeywords": [
+      "bridal blessing ceremonies",
+      "bachelorette sound baths",
+      "unique bachelorette activities New Orleans",
+      "bachelor party breathwork",
+      "men’s circles New Orleans",
+      "wedding morning yoga",
+      "destination wedding wellness"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Bridal Blessing Ceremony"
+      },
+      {
+        "name": "Couples’ Connection Ceremony"
+      },
+      {
+        "name": "Wedding Morning Ritual"
+      },
+      {
+        "name": "Bachelorette Wellness Experience"
+      },
+      {
+        "name": "Bachelor Breathwork Experience"
+      },
+      {
+        "name": "Men’s Connection Circle"
+      },
+      {
+        "name": "Post-Wedding Reset"
+      },
+      {
+        "name": "Bespoke Wedding Experiences"
+      }
+    ]
+  },
+  "/retreats": {
+    "title": "Yoga & Wellness Retreats: Turkey & Costa Rica | Iridescence Healing",
+    "description": "Explore Whispers of the Ancient Shores in Alaçatı, Resonance & Remembrance in Istanbul and Cappadocia, and private Oneness retreats in Costa Rica.",
+    "primaryKeyword": "yoga retreats Turkey",
+    "secondaryKeywords": [
+      "wellness retreats Turkey",
+      "wellness retreats Alaçatı",
+      "Istanbul Cappadocia retreat",
+      "spiritual retreats Costa Rica",
+      "international wellness retreats"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Whispers of the Ancient Shores"
+      },
+      {
+        "name": "Resonance & Remembrance",
+        "offers": [
+          {
+            "price": 4200,
+            "description": "Per person"
+          }
+        ]
+      },
+      {
+        "name": "4-Day Oneness Spiritual Emergence Retreat"
+      }
+    ]
+  },
+  "/events": {
+    "title": "New Orleans Wellness Events & Circles | Iridescence Healing",
+    "description": "Join Met’s January breathwork and Cacao + Heart Circle, weekly Kundalini yoga at Spyre, or enquire about private sound, cacao and wellness gatherings.",
+    "primaryKeyword": "wellness events New Orleans",
+    "secondaryKeywords": [
+      "cacao ceremony events",
+      "breathwork events New Orleans",
+      "Kundalini yoga Spyre",
+      "private wellness events"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "Private Wellness Events"
+      }
+    ]
+  },
+  "/reviews": {
+    "title": "Reiki & Sound Healing Client Reviews | Iridescence Healing",
+    "description": "Read client experiences of Reiki, sound healing, breathwork and intuitive guidance with Met at Iridescence Healing in Uptown New Orleans.",
+    "primaryKeyword": "Iridescence Healing reviews",
+    "secondaryKeywords": [
+      "Reiki New Orleans reviews",
+      "sound healing client experiences"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/quiz": {
+    "title": "Find Your Healing Path | Iridescence Healing Quiz",
+    "description": "Discover which Iridescence Healing practice may suit you: Reiki, sound, cacao, breathwork or mentoring. Take the short quiz and explore your next step.",
+    "primaryKeyword": "Iridescence Healing quiz",
+    "secondaryKeywords": [
+      "find a healing session",
+      "Reiki or breathwork"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/book": {
+    "title": "Book Sessions & Gift Vouchers | Iridescence Healing NOLA",
+    "description": "Book Reiki, sound, breathwork and yoga sessions in New Orleans. Purchase 60- or 90-minute gift vouchers, or enquire about a private wellness experience.",
+    "primaryKeyword": "book healing sessions New Orleans",
+    "secondaryKeywords": [
+      "wellness gift vouchers",
+      "Reiki gift certificate",
+      "sound healing gift voucher",
+      "wellness experience consultant"
+    ],
+    "indexable": true,
+    "services": [
+      {
+        "name": "60-minute Gift Voucher"
+      },
+      {
+        "name": "90-minute Gift Voucher"
+      },
+      {
+        "name": "Wellness Experience Designer & Consultant"
+      }
+    ]
+  },
+  "/contact": {
+    "title": "Contact Iridescence Healing | Uptown New Orleans",
+    "description": "Contact Met Salih for Reiki, sound healing, breathwork, cacao and bespoke wellness experiences in Uptown New Orleans. Book a session or ask a question.",
+    "primaryKeyword": "contact Iridescence Healing",
+    "secondaryKeywords": [
+      "Reiki Uptown New Orleans",
+      "private group wellness enquiries"
+    ],
+    "indexable": true,
+    "services": []
+  },
+  "/meditation": {
+    "title": "Meditation & Breathwork | Iridescence Healing",
+    "description": "Explore private meditation, breathwork and Kundalini yoga with Met in New Orleans or online. This existing address leads to the Breath & Yoga page.",
+    "primaryKeyword": "meditation New Orleans",
+    "secondaryKeywords": [
+      "guided meditation New Orleans"
+    ],
+    "indexable": false,
+    "services": []
+  },
+  "/thanks": {
+    "title": "Thank You | Iridescence Healing",
+    "description": "Thank you for contacting Iridescence Healing. Met will be in touch about your request.",
+    "primaryKeyword": "",
+    "secondaryKeywords": [],
+    "indexable": false,
+    "services": []
+  },
+  "/unsubscribe": {
+    "title": "Email Preferences | Iridescence Healing",
+    "description": "Manage your Iridescence Healing email subscription.",
+    "primaryKeyword": "",
+    "secondaryKeywords": [],
+    "indexable": false,
+    "services": []
+  },
+  "/admin/newsletter": {
+    "title": "Compose Newsletter | Iridescence Healing",
+    "description": "Private newsletter management for Iridescence Healing.",
+    "primaryKeyword": "",
+    "secondaryKeywords": [],
+    "indexable": false,
+    "services": []
+  },
+  "/admin/test-email": {
+    "title": "Send Test Email | Iridescence Healing",
+    "description": "Private transactional email testing for Iridescence Healing.",
+    "primaryKeyword": "",
+    "secondaryKeywords": [],
+    "indexable": false,
+    "services": []
+  }
+}

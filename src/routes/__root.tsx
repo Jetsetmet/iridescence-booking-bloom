@@ -1,3 +1,4 @@
+import { siteSchema } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -77,19 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Iridescence Healing — Reiki & Sound Healing, New Orleans" },
-      { name: "description", content: "Reiki, sound healing, cacao, breathwork and intuitive energy guidance with Met in New Orleans. Book in-person or virtual sessions." },
-      { name: "keywords", content: "New Orleans Reiki, sound healing New Orleans, sound bath, breathwork, cacao ceremony, energy healing, intuitive guide, self love mentoring, yoga, meditation, crystal healing, Reiki Master, uptown New Orleans" },
-      { name: "author", content: "Iridescence Healing" },
-      { property: "og:title", content: "Iridescence Healing — Reiki & Sound Healing, New Orleans" },
-      { property: "og:description", content: "Reiki, sound healing, cacao, breathwork and intuitive energy guidance with Met in New Orleans. Book in-person or virtual sessions." },
+      { name: "author", content: "Mehtap (Met) Salih" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Iridescence Healing" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Iridescence Healing — Reiki & Sound Healing, New Orleans" },
-      { name: "twitter:description", content: "Reiki, sound healing, cacao, breathwork and intuitive energy guidance with Met in New Orleans. Book in-person or virtual sessions." },
+      { property: "og:locale", content: "en_US" },
     ],
     links: [
+      { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -98,25 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "HealthAndBeautyBusiness",
-          name: "Iridescence Healing",
-          description: "Reiki Master, sound healer, breathwork guide and intuitive energy practitioner offering ceremonies and mentoring in uptown New Orleans.",
-          founder: { "@type": "Person", name: "Mehtap (Met)" },
-          areaServed: { "@type": "City", name: "New Orleans" },
-          address: { "@type": "PostalAddress", addressLocality: "New Orleans", addressRegion: "LA", addressCountry: "US" },
-          knowsAbout: [
-            "Reiki", "Crystal Reiki", "Sound Healing", "Sound Bath", "Cacao Ceremony",
-            "Breathwork", "Meditation", "Yoga", "Self Love Mentoring", "Energy Healing",
-            "Intuitive Guidance", "Chakra Balancing",
-          ],
-        }),
-      },
-    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteSchema) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

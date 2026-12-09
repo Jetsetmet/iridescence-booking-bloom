@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Triangle } from "lucide-react";
 import breathYogaHero from "@/assets/breath-yoga-hero.jpg";
@@ -6,16 +7,7 @@ import { HeartOpeningFunnel } from "@/components/site/HeartOpeningFunnel";
 import { SQUARE_URL } from "@/lib/booking";
 
 export const Route = createFileRoute("/breath-yoga")({
-  head: () => ({
-    meta: [
-      { title: "Meditation, Breathwork & Kundalini Yoga — Iridescence Healing" },
-      { name: "description", content: "Private meditation, breathwork and Kundalini yoga with Met — in person in New Orleans or virtually. Weekly Kundalini class Saturdays 9:30am at Spyre." },
-      { property: "og:title", content: "Breath & Yoga — Iridescence Healing" },
-      { property: "og:description", content: "Calm the mind, soothe the nervous system, awaken the energy within." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/breath-yoga"),
   component: BreathYoga,
 });
 

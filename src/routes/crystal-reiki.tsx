@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import reikiImg from "@/assets/reiki-hands.jpg";
 import soundImg from "@/assets/sound-bowls.jpg";
@@ -9,16 +10,7 @@ import spyreLogo from "@/assets/spyre-logo.png.asset.json";
 import nolayogafestLogo from "@/assets/nolayogafest-logo.png.asset.json";
 
 export const Route = createFileRoute("/crystal-reiki")({
-  head: () => ({
-    meta: [
-      { title: "Crystal Reiki & Sound Healing in New Orleans" },
-      { name: "description", content: "Intuitive Crystal Reiki sessions with crystal frequencies, chakra balancing, breath activations and 432Hz quartz bowls — private and group bookings in New Orleans." },
-      { property: "og:title", content: "Crystal Reiki & Sound — Iridescence Healing" },
-      { property: "og:description", content: "Hands-on energy work woven with crystals, breath and sacred sound." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/crystal-reiki"),
   component: CrystalReiki,
 });
 

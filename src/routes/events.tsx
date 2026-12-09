@@ -1,3 +1,4 @@
+import { pageHead, eventSchemas } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import moonImg from "@/assets/full-moon.jpg";
 import cacaoImg from "@/assets/cacao-ceremony.jpg";
@@ -6,20 +7,7 @@ import breathYogaHero from "@/assets/breath-yoga-hero.jpg";
 import { Calendar, MapPin, ArrowRight, CreditCard } from "lucide-react";
 
 export const Route = createFileRoute("/events")({
-  head: () => ({
-    meta: [
-      { title: "Healing Events in New Orleans | Iridescence Healing" },
-      { name: "description", content: "Upcoming full moon sound baths, cacao ceremonies, breathwork circles and yoga gatherings in uptown New Orleans with Met. Small intimate groups." },
-      { property: "og:title", content: "Healing Events in New Orleans | Iridescence Healing" },
-      { property: "og:description", content: "Full moon sound baths, cacao ceremonies and sunrise breathwork in New Orleans." },
-      { property: "og:url", content: "https://iridescence-booking-bloom.lovable.app/events" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://iridescence-booking-bloom.lovable.app/events" },
-    ],
-  }),
+  head: () => pageHead("/events", { extraSchema: eventSchemas(events) }),
   component: Events,
 });
 
@@ -74,7 +62,7 @@ function Events() {
       <div className="mt-12 grid md:grid-cols-3 gap-6">
         {events.map((e) => (
           <article key={e.title} className="rounded-3xl overflow-hidden bg-card border border-border shadow-card flex flex-col">
-            <img src={e.img} alt={`${e.title} — ${e.loc}, healing ceremony in New Orleans`}
+            <img src={e.img} alt={`${e.title} — ${e.offering} with Met of Iridescence Healing`}
               loading="lazy" width={1280} height={960}
               className="h-52 w-full object-cover" />
             <div className="p-6 flex-1 flex flex-col">

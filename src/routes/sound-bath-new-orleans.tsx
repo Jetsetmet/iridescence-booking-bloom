@@ -1,38 +1,12 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import soundImg from "@/assets/sound-bowls.jpg";
 import { ArrowRight } from "lucide-react";
 import { SQUARE_URL } from "@/lib/booking";
 
-const URL = "https://iridescence-booking-bloom.lovable.app/sound-bath-new-orleans";
 
 export const Route = createFileRoute("/sound-bath-new-orleans")({
-  head: () => ({
-    meta: [
-      { title: "Sound Bath New Orleans — Crystal Bowl Sound Baths | Iridescence Healing" },
-      { name: "description", content: "Sound Baths in New Orleans with Mehtap. Group and private crystal bowl sound baths, full moon sound bath events, weddings and retreats across New Orleans." },
-      { name: "keywords", content: "sound bath New Orleans, crystal sound bath New Orleans, group sound bath New Orleans, full moon sound bath New Orleans" },
-      { property: "og:title", content: "Sound Bath New Orleans — Iridescence Healing" },
-      { property: "og:description", content: "Crystal bowl sound baths in New Orleans — group, private, weddings and retreats." },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Sound Bath New Orleans",
-          serviceType: "Sound Bath",
-          areaServed: { "@type": "City", name: "New Orleans" },
-          provider: { "@type": "LocalBusiness", name: "Iridescence Healing", address: { "@type": "PostalAddress", addressLocality: "New Orleans", addressRegion: "LA", addressCountry: "US" } },
-          url: URL,
-        }),
-      },
-    ],
-  }),
+  head: () => pageHead("/sound-bath-new-orleans"),
   component: Page,
 });
 

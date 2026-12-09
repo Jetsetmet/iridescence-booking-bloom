@@ -1,17 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Triangle, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/reviews")({
-  head: () => ({
-    meta: [
-      { title: "Client Reviews — Iridescence Healing, New Orleans Reiki & Sound Healing" },
-      { name: "description", content: "Read client reviews for Mehtap at Iridescence Healing - Reiki, sound healing, breathwork and intuitive energy sessions in uptown New Orleans." },
-      { property: "og:title", content: "Client Reviews — Iridescence Healing" },
-      { property: "og:description", content: "Stories from clients who have experienced Reiki, sound healing and intuitive guidance with Mehtap in New Orleans." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/reviews"),
   component: Reviews,
 });
 

@@ -1,18 +1,10 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Triangle } from "lucide-react";
 import { SQUARE_URL } from "@/lib/booking";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Mehtap - Reiki & Sound Healing in New Orleans" },
-      { name: "description", content: "Contact Mehtap for Reiki, sound healing, cacao ceremonies, breathwork, yoga and private group sessions in uptown New Orleans." },
-      { property: "og:title", content: "Contact Mehtap - Reiki & Sound Healing in New Orleans" },
-      { property: "og:description", content: "Contact Mehtap for Reiki, sound healing, cacao ceremonies, breathwork, yoga and private group sessions in uptown New Orleans." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/contact"),
   component: Contact,
 });
 

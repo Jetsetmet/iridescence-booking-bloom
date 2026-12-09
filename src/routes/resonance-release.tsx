@@ -1,19 +1,11 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Triangle, Check } from "lucide-react";
 import heroImg from "@/assets/resonance-reset.jpeg";
 import { SQUARE_URL } from "@/lib/booking";
 
 export const Route = createFileRoute("/resonance-release")({
-  head: () => ({
-    meta: [
-      { title: "The Resonance Reset — Signature Deep Healing Experience" },
-      { name: "description", content: "A 1:1 immersive deep healing experience weaving sound, Reiki, activating breathwork and intuitive somatic release with Mehtap." },
-      { property: "og:title", content: "The Resonance Reset — Iridescence Healing" },
-      { property: "og:description", content: "Deep emotional release, nervous system reset and energetic realignment." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/resonance-release"),
   component: ResonanceRelease,
 });
 

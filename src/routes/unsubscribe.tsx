@@ -1,19 +1,10 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Triangle } from "lucide-react";
 
 export const Route = createFileRoute("/unsubscribe")({
-  head: () => ({
-    meta: [
-      { title: "Unsubscribe — Iridescence Healing" },
-      { name: "robots", content: "noindex" },
-      { name: "description", content: "Manage your Iridescence Healing email subscription." },
-      { property: "og:title", content: "Unsubscribe \u2014 Iridescence Healing" },
-      { property: "og:description", content: "Manage your Iridescence Healing email subscription." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/unsubscribe"),
   component: Unsubscribe,
 });
 

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Triangle } from "lucide-react";
 import { useState } from "react";
@@ -7,16 +8,7 @@ import { SQUARE_URL } from "@/lib/booking";
 // MexicoRetreat hidden on request — component kept at src/components/site/MexicoRetreat.tsx
 
 export const Route = createFileRoute("/retreats")({
-  head: () => ({
-    meta: [
-      { title: "Transformative Retreats — Türkiye & Costa Rica with Iridescence Healing" },
-      { name: "description", content: "Immersive retreats with Met — Istanbul & Cappadocia and Alaçatı, Türkiye (June 2027), and a private 4-day Oneness retreat in Costa Rica. Breath, sound, cacao, yoga and somatic practices." },
-      { property: "og:title", content: "Transformative Retreats — Türkiye & Costa Rica" },
-      { property: "og:description", content: "Resonance & Remembrance in Istanbul & Cappadocia, Whispers of the Ancient Shores in Alaçatı, Türkiye, and a private Oneness Spiritual Emergence retreat in Costa Rica." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("/retreats"),
   component: Retreats,
 });
 
