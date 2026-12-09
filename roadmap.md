@@ -1,4 +1,5 @@
 # Tasks
+- [x] Remove voucher picture, explain physical/download vouchers, link appointments to Square and resend approval copy.
 - [x] Add uploaded Christmas voucher picture to email and send refreshed approval copy only.
 - [x] Revise approval email with year-end/new-moon reflections, gift vouchers and December 15–31 booking discount; remove sound-bath photo and resend test only.
 - [x] Prepare January events, Türkiye retreats and wedding offerings Mailchimp email; include photos and both downloadable retreat flyers; send approval copy only.
