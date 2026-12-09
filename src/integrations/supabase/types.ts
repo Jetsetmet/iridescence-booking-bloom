@@ -26,6 +26,7 @@ export type Database = {
           preferred_date: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -61,6 +62,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -121,6 +124,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -145,6 +149,7 @@ export type Database = {
           name: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -163,15 +168,16 @@ export type Database = {
       }
       quiz_results: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           created_at: string
           email: string | null
           id: string
           name: string | null
           recommended_offering: string
         }
+        ComputedFields: never
         Insert: {
-          answers: Json
+          answers: NonNullable<Json>
           created_at?: string
           email?: string | null
           id?: string
@@ -179,7 +185,7 @@ export type Database = {
           recommended_offering: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           email?: string | null
           id?: string
@@ -196,6 +202,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -222,7 +229,10 @@ export type Database = {
         Returns: boolean
       }
       email_html_escape: { Args: { value: string }; Returns: string }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -236,7 +246,10 @@ export type Database = {
         }
         Returns: number
       }
-      queue_missing_owner_notifications: { Args: never; Returns: number }
+      queue_missing_owner_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
