@@ -1,4 +1,5 @@
 # Tasks
+- [x] Revise approval email with year-end/new-moon reflections, gift vouchers and December 15–31 booking discount; remove sound-bath photo and resend test only.
 - [x] Prepare January events, Türkiye retreats and wedding offerings Mailchimp email; include photos and both downloadable retreat flyers; send approval copy only.
 - [x] Add Wedding & Bridal Experiences with seven illustrated experiences, navigation and separate guest/partner enquiries.
 - [x] Create Mexico and Alaçatı retreat review email with circular host photos and send a test only.
