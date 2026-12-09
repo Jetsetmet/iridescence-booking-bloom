@@ -1,4 +1,5 @@
 # Tasks
+- [x] Schedule approved festive email for December 9, 2026 at 9 AM New Orleans time to 667 subscribers.
 - [x] Add festive photo atop email, pause scheduled send and send a new approval copy only.
 - [x] Warm up approval email, shorten wedding section to bullets, add Much love / Met and supplied Gibran quote.
 - [x] Schedule approved warm email to the full list for December 9, 2026 at 9 AM New Orleans time (replaces approval-copy task).
