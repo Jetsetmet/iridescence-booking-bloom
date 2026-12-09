@@ -12,6 +12,7 @@ import reset from "@/assets/post-wedding-reset.jpg.asset.json";
 
 const title = "Wedding & Bridal Wellness Experiences New Orleans | Iridescence Healing";
 const description = "Bespoke wedding wellness experiences in New Orleans, including bridal sound baths, couples' cacao ceremonies, bachelor breathwork, men's circles and wedding yoga.";
+const assetUrl = (asset: { url: string }) => new URL(asset.url, "https://iridescence-booking-bloom.lovable.app").href;
 const pageUrl = "https://iridescence-booking-bloom.lovable.app/wedding-bridal-experiences";
 
 export const Route = createFileRoute("/wedding-bridal-experiences")({
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/wedding-bridal-experiences")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: assetUrl(hero) },
+      { name: "twitter:image", content: assetUrl(hero) },
     ],
     links: [{ rel: "canonical", href: pageUrl }],
     scripts: [{
@@ -43,37 +46,37 @@ const experiences = [
   {
     title: "Bridal Blessing Ceremony", eyebrow: "Bridal sound baths & heartfelt intentions",
     text: "A heart-centred gathering incorporating ceremonial cacao, sound healing and intention setting. A beautiful opportunity for the bride and her closest loved ones to connect, celebrate and honour this new chapter.",
-    image: bridal.url, alt: "A bride and her loved ones sharing ceremonial cacao beside crystal singing bowls",
+    image: assetUrl(bridal), alt: "A bride and her loved ones sharing ceremonial cacao beside crystal singing bowls",
   },
   {
     title: "Couples' Connection Ceremony", eyebrow: "Couples' cacao ceremonies",
     text: "An intimate experience incorporating ceremonial cacao, guided meditation, breathwork and sound healing. Designed to deepen connection, cultivate presence and honour your journey together before or after your wedding.",
-    image: couples.url, alt: "A couple holding hands during an intimate cacao and sound healing ceremony",
+    image: assetUrl(couples), alt: "A couple holding hands during an intimate cacao and sound healing ceremony",
   },
   {
     title: "Wedding Morning Ritual", eyebrow: "Wedding morning yoga & presence",
     text: "Begin your wedding day feeling grounded, centred and present. Gentle yoga, meditation and breathwork create a peaceful foundation for the celebrations ahead.",
-    image: morning.url, alt: "A bride, groom and friends enjoying gentle meditation in a leafy courtyard",
+    image: assetUrl(morning), alt: "A bride, groom and friends enjoying gentle meditation in a leafy courtyard",
   },
   {
     title: "Bachelorette Wellness Experience", eyebrow: "Bachelorette wellness experiences",
     text: "An uplifting and meaningful alternative or addition to traditional bachelorette celebrations. Gather your closest friends for a heart-opening cacao ceremony and immersive sound bath.",
-    image: bachelorette.url, alt: "Met Salih playing crystal singing bowls for friends during a bachelorette sound bath",
+    image: assetUrl(bachelorette), alt: "Met Salih playing crystal singing bowls for friends during a bachelorette sound bath",
   },
   {
     title: "Bachelor Breathwork Experience", eyebrow: "Bachelor party breathwork",
     text: "A powerful and refreshing alternative or addition to traditional bachelor celebrations. Through guided breathwork, movement and sound healing, release tension, reconnect with yourself and share a meaningful experience with your closest friends.",
-    image: bachelor.url, alt: "A groom and his friends practising guided breathwork in a New Orleans courtyard",
+    image: assetUrl(bachelor), alt: "A groom and his friends practising guided breathwork in a New Orleans courtyard",
   },
   {
     title: "Men's Connection Circle", eyebrow: "Men's circles & groom wellness experiences",
     text: "A supportive gathering for the groom and his closest friends to connect beyond the traditional celebrations. Incorporating guided conversation, breathwork, ceremonial cacao and intention setting, this experience creates space for authentic connection, brotherhood and reflection as the groom steps into a new chapter of his life.",
-    image: circle.url, alt: "A circle of male friends sharing cacao and meaningful conversation",
+    image: assetUrl(circle), alt: "A circle of male friends sharing cacao and meaningful conversation",
   },
   {
     title: "Post-Wedding Reset", eyebrow: "Rest, integrate & restore",
     text: "Unwind and replenish after the celebrations with restorative yoga, Reiki and sound healing, allowing your body and mind to rest, integrate and restore.",
-    image: reset.url, alt: "A newlywed couple resting with crystal singing bowls during a restorative sound bath",
+    image: assetUrl(reset), alt: "A newlywed couple resting with crystal singing bowls during a restorative sound bath",
   },
 ];
 
@@ -92,7 +95,7 @@ function WeddingBridalExperiences() {
   return (
     <>
       <section className="wedding-hero relative isolate overflow-hidden">
-        <img src={hero.url} alt="A bride and groom sharing cacao in a romantic New Orleans garden" width={1792} height={1008} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-[65%_center]" />
+        <img src={assetUrl(hero)} alt="A bride and groom sharing cacao in a romantic New Orleans garden" width={1792} height={1008} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-[65%_center]" />
         <div className="absolute inset-0 bg-wedding-veil" />
         <div className="relative mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8">
           <div className="max-w-lg text-wedding-foreground">
