@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add festive photo atop email, pause scheduled send and send a new approval copy only.
 - [x] Warm up approval email, shorten wedding section to bullets, add Much love / Met and supplied Gibran quote.
 - [x] Schedule approved warm email to the full list for December 9, 2026 at 9 AM New Orleans time (replaces approval-copy task).
 - [x] Remove Wedding Morning Ritual and Men's Connection Circle photos; revise Met's sound bath into a candlelit evening circle.
