@@ -1,4 +1,5 @@
 # Tasks
+- [x] Remove Wedding Morning Ritual and Men's Connection Circle photos; revise Met's sound bath into a candlelit evening circle.
 - [x] Remove voucher picture, explain physical/download vouchers, link appointments to Square and resend approval copy.
 - [x] Add uploaded Christmas voucher picture to email and send refreshed approval copy only.
 - [x] Revise approval email with year-end/new-moon reflections, gift vouchers and December 15–31 booking discount; remove sound-bath photo and resend test only.

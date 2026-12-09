@@ -4,10 +4,8 @@ import { Button } from "@/components/ui/button";
 import hero from "@/assets/wedding-hero.jpg.asset.json";
 import bridal from "@/assets/bridal-blessing.jpg.asset.json";
 import couples from "@/assets/couples-connection.jpg.asset.json";
-import morning from "@/assets/wedding-morning-natural.jpg.asset.json";
-import bachelorette from "@/assets/bachelorette-varied-expressions.jpg.asset.json";
+import bachelorette from "@/assets/bachelorette-candlelit-circle.jpg.asset.json";
 import bachelor from "@/assets/bachelor-breathwork.jpg.asset.json";
-import circle from "@/assets/mens-circle.jpg.asset.json";
 import reset from "@/assets/post-wedding-reset.jpg.asset.json";
 
 const title = "Wedding & Bridal Wellness Experiences New Orleans | Iridescence Healing";
@@ -56,12 +54,12 @@ const experiences = [
   {
     title: "Wedding Morning Ritual", eyebrow: "Wedding morning yoga & presence",
     text: "Begin your wedding day feeling grounded, centred and present. Gentle yoga, meditation and breathwork create a peaceful foundation for the celebrations ahead.",
-    image: assetUrl(morning), alt: "A bride, groom and friends enjoying gentle meditation in a leafy courtyard",
+    image: undefined, alt: "",
   },
   {
     title: "Bachelorette Wellness Experience", eyebrow: "Bachelorette wellness experiences",
     text: "An uplifting and meaningful alternative or addition to traditional bachelorette celebrations. Gather your closest friends for a heart-opening cacao ceremony and immersive sound bath.",
-    image: assetUrl(bachelorette), alt: "Met Salih playing crystal singing bowls for friends during a bachelorette sound bath",
+    image: assetUrl(bachelorette), alt: "Met Salih playing crystal singing bowls for friends resting on separate mats in a candlelit evening circle",
   },
   {
     title: "Bachelor Breathwork Experience", eyebrow: "Bachelor party breathwork",
@@ -71,7 +69,7 @@ const experiences = [
   {
     title: "Men's Connection Circle", eyebrow: "Men's circles & groom wellness experiences",
     text: "A supportive gathering for the groom and his closest friends to connect beyond the traditional celebrations. Incorporating guided conversation, breathwork, ceremonial cacao and intention setting, this experience creates space for authentic connection, brotherhood and reflection as the groom steps into a new chapter of his life.",
-    image: assetUrl(circle), alt: "A circle of male friends sharing cacao and meaningful conversation",
+    image: undefined, alt: "",
   },
   {
     title: "Post-Wedding Reset", eyebrow: "Rest, integrate & restore",
@@ -118,8 +116,8 @@ function WeddingBridalExperiences() {
           <h2 id="wedding-experiences-title" className="mb-12 text-center font-display text-4xl sm:text-5xl [letter-spacing:0]">Our Experiences</h2>
           <div className="space-y-14 sm:space-y-20">
             {experiences.map((experience, index) => (
-              <article key={experience.title} className="grid items-center gap-7 md:grid-cols-2 md:gap-12 lg:gap-16">
-                <img src={experience.image} alt={experience.alt} width={1472} height={1104} loading="lazy" className={`aspect-[4/3] w-full rounded-lg object-cover ${index % 2 === 1 ? "md:order-2" : ""}`} />
+              <article key={experience.title} className={`grid items-center gap-7 ${experience.image ? "md:grid-cols-2 md:gap-12 lg:gap-16" : "mx-auto max-w-3xl border-y border-border py-10"}`}>
+                {experience.image && <img src={experience.image} alt={experience.alt} width={1472} height={1104} loading="lazy" className={`aspect-[4/3] w-full rounded-lg object-cover ${index % 2 === 1 ? "md:order-2" : ""}`} />}
                 <div>
                   <p className="text-xs uppercase leading-relaxed text-primary">{experience.eyebrow}</p>
                   <h3 className="mt-3 font-display text-3xl sm:text-4xl [letter-spacing:0]">{experience.title}</h3>
