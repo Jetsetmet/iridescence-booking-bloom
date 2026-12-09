@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Warm up approval email, shorten wedding section to bullets, add Much love / Met and supplied Gibran quote; resend test only.
 - [x] Remove Wedding Morning Ritual and Men's Connection Circle photos; revise Met's sound bath into a candlelit evening circle.
 - [x] Remove voucher picture, explain physical/download vouchers, link appointments to Square and resend approval copy.
 - [x] Add uploaded Christmas voucher picture to email and send refreshed approval copy only.
