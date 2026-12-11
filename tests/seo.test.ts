@@ -43,3 +43,7 @@ test('Sitemap includes both new public experience pages but not redirected medit
   assert.ok(!paths.includes('/meditation'));
   assert.ok(!paths.some(path => path?.startsWith('/admin') || path === '/thanks' || path === '/unsubscribe'));
 });
+test('Wedding page lists all seven visible experiences in structured data', () => {
+  const names = pageSchemas('/wedding-bridal-experiences').filter(n => n['@type'] === 'Service').map(n => n['name']);
+  for (const n of ['Bridal Blessing Ceremony', 'Couples’ Connection Ceremony', 'Wedding Morning Ritual', 'Bachelorette Wellness Experience', 'Bachelor Breathwork Experience', 'Men’s Connection Circle', 'Post-Wedding Reset']) assert.ok(names.includes(n), n);
+});

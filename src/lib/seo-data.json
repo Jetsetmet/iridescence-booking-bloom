@@ -356,45 +356,66 @@
     ]
   },
   "/wedding-bridal-experiences": {
-    "title": "Wedding & Bridal Wellness NOLA | Iridescence Healing",
-    "description": "Wedding wellness in New Orleans: bridal blessings, bachelorette sound baths, couples cacao, bachelor breathwork, men’s circles and restorative wedding rituals.",
+    "title": "Wedding & Bridal Wellness New Orleans | Iridescence Healing",
+    "description": "Bespoke wedding wellness in New Orleans. Bridal sound baths, couples' cacao ceremonies, bachelor breathwork, men's circles, bachelorette experiences and wedding yoga.",
     "primaryKeyword": "wedding wellness New Orleans",
     "secondaryKeywords": [
-      "bridal blessing ceremonies",
-      "bachelorette sound baths",
-      "unique bachelorette activities New Orleans",
+      "bridal blessing ceremony New Orleans",
+      "bachelorette sound bath New Orleans",
+      "alcohol-free bachelorette activities",
       "bachelor party breathwork",
-      "men’s circles New Orleans",
-      "wedding morning yoga",
-      "destination wedding wellness"
+      "men's circles New Orleans",
+      "couples' cacao ceremony",
+      "wedding morning yoga New Orleans",
+      "post-wedding relaxation New Orleans",
+      "destination wedding wellness",
+      "wedding wellness vendors New Orleans"
     ],
     "indexable": true,
     "services": [
       {
-        "name": "Bridal Blessing Ceremony"
+        "name": "Bridal Blessing Ceremony",
+        "serviceType": "Bridal sound bath and cacao ceremony",
+        "description": "A heart-centred gathering incorporating ceremonial cacao, sound healing and intention setting for the bride and her closest loved ones."
       },
       {
-        "name": "Couples’ Connection Ceremony"
+        "name": "Couples’ Connection Ceremony",
+        "serviceType": "Couples' cacao ceremony",
+        "description": "An intimate experience incorporating ceremonial cacao, guided meditation, breathwork and sound healing, before or after your wedding."
       },
       {
-        "name": "Wedding Morning Ritual"
+        "name": "Wedding Morning Ritual",
+        "serviceType": "Wedding morning yoga and meditation",
+        "description": "Gentle yoga, meditation and breathwork to begin your wedding day feeling grounded, centred and present."
       },
       {
-        "name": "Bachelorette Wellness Experience"
+        "name": "Bachelorette Wellness Experience",
+        "serviceType": "Bachelorette sound bath and cacao ceremony",
+        "description": "An uplifting alternative or addition to traditional bachelorette celebrations: a heart-opening cacao ceremony and immersive sound bath."
       },
       {
-        "name": "Bachelor Breathwork Experience"
+        "name": "Bachelor Breathwork Experience",
+        "serviceType": "Bachelor party breathwork",
+        "description": "Guided breathwork, movement and sound healing as a refreshing alternative or addition to traditional bachelor celebrations."
       },
       {
-        "name": "Men’s Connection Circle"
+        "name": "Men’s Connection Circle",
+        "serviceType": "Men's circle and groom wellness",
+        "description": "A supportive gathering for the groom and his closest friends with guided conversation, breathwork, ceremonial cacao and intention setting."
       },
       {
-        "name": "Post-Wedding Reset"
+        "name": "Post-Wedding Reset",
+        "serviceType": "Post-wedding restorative yoga, Reiki and sound healing",
+        "description": "Restorative yoga, Reiki and sound healing to unwind and replenish after the celebrations."
       },
       {
-        "name": "Bespoke Wedding Experiences"
+        "name": "Bespoke Wedding Experiences",
+        "serviceType": "Bespoke wedding wellness experience design",
+        "description": "Experiences tailored to your group, intentions and occasion, at your hotel, private residence, wedding venue or our Uptown New Orleans healing space, subject to group size. Collaborations welcome with wedding planners, luxury hotels, concierge teams and event professionals."
       }
-    ]
+    ],
+    "socialTitle": "Wedding & Bridal Experiences | Iridescence Healing",
+    "socialDescription": "Meaningful rituals for life's most beautiful celebrations. Discover personalised wellness experiences for brides, grooms, couples and wedding parties in New Orleans."
   },
   "/retreats": {
     "title": "Yoga & Wellness Retreats: Turkey & Costa Rica | Iridescence Healing",

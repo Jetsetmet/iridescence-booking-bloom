@@ -6,8 +6,8 @@ export const BUSINESS_ID = `${SITE_URL}/#business`;
 const PERSON_ID = `${SITE_URL}/#founder`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 type Schema = Record<string, unknown>;
-type ServiceData = { name: string; offers?: { price: number; description: string }[] };
-type PageData = { title: string; description: string; indexable: boolean; services: ServiceData[] };
+type ServiceData = { name: string; serviceType?: string; description?: string; offers?: { price: number; description: string }[] };
+type PageData = { title: string; description: string; socialTitle?: string; socialDescription?: string; indexable: boolean; services: ServiceData[] };
 const pages: Record<string, PageData> = pageData;
 const city = { '@type': 'City', name: 'New Orleans' };
 
@@ -41,6 +41,8 @@ export function pageSchemas(path: string): Schema[] {
   const url = `${SITE_URL}${path}`;
   const services = page.services.map((service, index) => ({
     '@type': 'Service', '@id': `${url}#service-${index + 1}`, name: service.name,
+    ...(service.serviceType ? { serviceType: service.serviceType } : {}),
+    ...(service.description ? { description: service.description } : {}),
     url, provider: { '@id': BUSINESS_ID },
     ...(path !== '/retreats' ? { areaServed: city } : {}),
     ...(service.offers ? { offers: service.offers.map(offer => ({ '@type': 'Offer', priceCurrency: 'USD', price: offer.price, description: offer.description, url, seller: { '@id': BUSINESS_ID } })) } : {}),
@@ -107,16 +109,16 @@ export function pageHead(path: string, options: { image?: string; extraSchema?: 
   const url = `${SITE_URL}${path}`;
   const meta = [
     { title: page.title }, { name: 'description', content: page.description },
-    { property: 'og:title', content: page.title }, { property: 'og:description', content: page.description },
+    { property: 'og:title', content: page.socialTitle ?? page.title }, { property: 'og:description', content: page.socialDescription ?? page.description },
     { property: 'og:type', content: 'website' }, { property: 'og:url', content: url },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: page.title }, { name: 'twitter:description', content: page.description },
+    { name: 'twitter:title', content: page.socialTitle ?? page.title }, { name: 'twitter:description', content: page.socialDescription ?? page.description },
     { name: 'robots', content: page.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow' },
   ];
   const image = path === '/wedding-bridal-experiences'
     ? new URL(weddingShare.url, 'https://iridescence-booking-bloom.lovable.app').href
     : options.image;
-  if (image?.startsWith('https://')) meta.push({ property: 'og:image', content: image }, { name: 'twitter:image', content: image });
+  if (image?.startsWith('https://')) meta.push({ property: 'og:image', content: image }, { property: 'og:image:alt', content: page.socialTitle ?? page.title }, { name: 'twitter:image', content: image });
   const graph = [...pageSchemas(path), ...(options.extraSchema ?? [])];
   return {
     meta, links: [{ rel: 'canonical', href: url }, ...(options.image ? [{ rel: 'preload', as: 'image', href: options.image }] : [])],
