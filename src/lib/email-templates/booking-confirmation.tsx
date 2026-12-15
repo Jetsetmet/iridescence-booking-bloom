@@ -21,6 +21,8 @@ interface Props {
   customer_email?: string
   /** Renders the owner-facing copy of a confirmation already sent to the customer. */
   copy_for_owner?: boolean
+  /** Replaces the standard thank-you line, e.g. for a late confirmation. */
+  message?: string
 }
 
 const Email = ({
@@ -30,6 +32,7 @@ const Email = ({
   event_name = 'your booking',
   customer_email = '',
   copy_for_owner = false,
+  message = '',
 }: Props) => {
   const formattedAmount = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -70,8 +73,8 @@ const Email = ({
                 {customer_name ? `Dear ${customer_name},` : 'Hello,'}
               </Text>
               <Text style={lead}>
-                Thank you for your payment — your spot is reserved. We can't wait
-                to share this experience with you.
+                {message ||
+                  "Thank you for your payment — your spot is reserved. We can't wait to share this experience with you."}
               </Text>
             </>
           )}

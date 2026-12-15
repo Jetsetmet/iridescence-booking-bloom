@@ -51,8 +51,15 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
           return new Response("Invalid JSON", { status: 400 });
         }
 
-        if (event.type === "checkout.session.completed") {
-          const session = event.data?.object ?? {};
+        // Card payments arrive as "completed"; delayed methods (bank debits)
+        // arrive unpaid first and are confirmed by "async_payment_succeeded".
+        const session = event.data?.object ?? {};
+        const isPaidCheckout =
+          (event.type === "checkout.session.completed" &&
+            session.payment_status !== "unpaid") ||
+          event.type === "checkout.session.async_payment_succeeded";
+
+        if (isPaidCheckout) {
           const customer = session.customer_details ?? {};
           const amount = session.amount_total ?? 0;
           const currency = session.currency ?? "usd";
