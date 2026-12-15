@@ -51,4 +51,15 @@ describe("Stripe payment confirmations", () => {
     await post({ type: "checkout.session.async_payment_succeeded", data: { object: session() } });
     expect(notifyOwner.mock.calls.filter((c: any[]) => c[0] === "booking-confirmation")).toHaveLength(2);
   });
+
+  it("names what was booked from the payment link, e.g. the Alaçatı deposit", async () => {
+    await post({
+      type: "checkout.session.completed",
+      data: { object: session({ payment_link: "plink_1UWhAeLbf1OHiEbM6nizl54v", client_reference_id: null }) },
+    });
+    for (const call of notifyOwner.mock.calls as any[][]) {
+      expect(call[1].event_name).toContain("Deposit for Alaçatı Retreat");
+    }
+    expect(notifyOwner).toHaveBeenCalledTimes(3);
+  });
 });

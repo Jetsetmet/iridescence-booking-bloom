@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
+import { bookingName } from "@/lib/stripe-bookings";
 import { voucherDownloadUrl, voucherId } from "@/lib/voucher";
 
 /** Met's inbox — receives a copy of every customer booking confirmation. */
@@ -66,16 +67,8 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
           const currency = session.currency ?? "usd";
           const paymentStatus = session.payment_status ?? "paid";
 
-          // Try to determine the event name from line items or metadata.
-          let eventName = "Stripe Payment Link booking";
-          const lineItems = session.line_items?.data ?? [];
-          if (lineItems.length > 0 && lineItems[0].description) {
-            eventName = lineItems[0].description;
-          } else if (session.metadata?.event_name) {
-            eventName = session.metadata.event_name;
-          } else if (session.client_reference_id) {
-            eventName = session.client_reference_id;
-          }
+          // Name what was booked from the payment link it was paid through.
+          let eventName = bookingName(session);
 
           // A gift voucher checkout carries the voucher id as its reference.
           // Unlock it before emailing; if that fails, Stripe retries the notice.
