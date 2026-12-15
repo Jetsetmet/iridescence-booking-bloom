@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
+import { voucherDownloadUrl, voucherId } from "@/lib/voucher";
 
 /** Met's inbox — receives a copy of every customer booking confirmation. */
 const OWNER_COPY_EMAIL = "met@iridescencehealing.com";
@@ -76,8 +77,38 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
             eventName = session.client_reference_id;
           }
 
+          // A gift voucher checkout carries the voucher id as its reference.
+          // Unlock it before emailing; if that fails, Stripe retries the notice.
+          let voucherData: Record<string, string> = {};
+          let voucherBuyerEmail = "";
+          const reference = voucherId.safeParse(session.client_reference_id);
+          if (reference.success) {
+            try {
+              const { markVoucherPaid } = await import("@/lib/vouchers.server");
+              const result = await markVoucherPaid(reference.data, {
+                amount,
+                currency,
+                sessionId: session.id ?? "",
+              });
+              if (result) {
+                // Stripe repeated a notice we already handled: don't email twice.
+                if (!result.firstTime) return new Response("ok", { status: 200 });
+                const v = result.voucher;
+                eventName = `${v.duration}-minute gift voucher${v.recipient_name ? ` for ${v.recipient_name}` : ""}`;
+                voucherBuyerEmail = v.purchaser_email;
+                voucherData = {
+                  voucher_url: voucherDownloadUrl(v.id),
+                  voucher_code: v.code,
+                };
+              }
+            } catch (err) {
+              console.error("stripe webhook: failed to unlock gift voucher", err);
+              return new Response("Voucher update failed", { status: 500 });
+            }
+          }
+
           const customerEmail: string =
-            customer.email ?? session.customer_email ?? "";
+            customer.email ?? session.customer_email ?? voucherBuyerEmail;
 
           try {
             const { notifyOwner } = await import("@/lib/email/notify-owner.server");
@@ -86,7 +117,9 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
               customer_name: customer.name ?? "",
               amount_total: amount,
               currency,
-              event_name: eventName,
+              event_name: voucherData["voucher_code"]
+                ? `${eventName} (voucher no. ${voucherData["voucher_code"]})`
+                : eventName,
               payment_status: paymentStatus,
             });
 
@@ -99,6 +132,7 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
                   amount_total: amount,
                   currency,
                   event_name: eventName,
+                  ...voucherData,
                 },
                 customerEmail,
               );
@@ -111,6 +145,7 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
               amount_total: amount,
               currency,
               event_name: eventName,
+              ...voucherData,
               copy_for_owner: true,
             }, OWNER_COPY_EMAIL);
           } catch (err) {

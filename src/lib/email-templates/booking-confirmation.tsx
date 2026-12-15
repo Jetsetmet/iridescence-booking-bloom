@@ -23,6 +23,9 @@ interface Props {
   copy_for_owner?: boolean
   /** Replaces the standard thank-you line, e.g. for a late confirmation. */
   message?: string
+  /** Gift voucher purchases: where the buyer downloads the paid voucher. */
+  voucher_url?: string
+  voucher_code?: string
 }
 
 const Email = ({
@@ -33,6 +36,8 @@ const Email = ({
   customer_email = '',
   copy_for_owner = false,
   message = '',
+  voucher_url = '',
+  voucher_code = '',
 }: Props) => {
   const formattedAmount = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -74,17 +79,27 @@ const Email = ({
               </Text>
               <Text style={lead}>
                 {message ||
-                  "Thank you for your payment — your spot is reserved. We can't wait to share this experience with you."}
+                  (voucher_url
+                    ? 'Thank you for your payment — your gift voucher is ready to download and print or send.'
+                    : "Thank you for your payment — your spot is reserved. We can't wait to share this experience with you.")}
               </Text>
             </>
           )}
           <Section style={card}>
             <Row label="Booking" value={event_name} />
             <Row label="Amount paid" value={formattedAmount} />
+            {voucher_code ? <Row label="Voucher number" value={voucher_code} /> : null}
             {copy_for_owner && customer_email ? (
               <Row label="Sent to" value={customer_email} />
             ) : null}
           </Section>
+          {!copy_for_owner && voucher_url ? (
+            <Section style={{ marginBottom: 18 }}>
+              <Link href={voucher_url} style={button}>
+                Download your gift voucher
+              </Link>
+            </Section>
+          ) : null}
           {!copy_for_owner && (
             <Text style={lead}>
               If you have any questions before then, just reply to this email or
@@ -157,5 +172,14 @@ const rowLabel = {
 }
 const rowValue = { fontSize: 15, color: '#1f1b2e', margin: 0 }
 const link = { color: '#7a4fa3' }
+const button = {
+  display: 'inline-block',
+  backgroundColor: '#7a4fa3',
+  color: '#ffffff',
+  fontSize: 14,
+  padding: '12px 22px',
+  borderRadius: 999,
+  textDecoration: 'none',
+}
 const hr = { borderColor: '#eee', margin: '24px 0' }
 const muted = { fontSize: 13, color: '#6b6577' }

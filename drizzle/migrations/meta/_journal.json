@@ -8,6 +8,13 @@
       "when": 1790044743571,
       "tag": "0000_fix_meditation_email_video_link",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797353052288,
+      "tag": "0001_create_gift_vouchers",
+      "breakpoints": true
     }
   ]
 }

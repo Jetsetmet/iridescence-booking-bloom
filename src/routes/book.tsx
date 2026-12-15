@@ -1,8 +1,9 @@
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
-import { submitBookingRequest, submitLeadRequest } from "@/lib/funnel-api";
+import { submitBookingRequest } from "@/lib/funnel-api";
+import { createVoucherRequest, deliverFile, fetchVoucherStatus, fetchVoucherTemplate, renderVoucher, type VoucherStatus } from "@/lib/voucher";
 import { SQUARE_BOOKING_LINKS, SQUARE_URL } from "@/lib/booking";
 import { Loader2, Check, Triangle, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
@@ -26,6 +27,7 @@ const offeringAliases: Record<string, string> = {
 const searchSchema = z.object({
   offering: z.string().optional(),
   event: z.string().optional(),
+  voucher: z.string().optional(),
 });
 
 export const Route = createFileRoute("/book")({
@@ -184,15 +186,28 @@ function Book() {
       </div>
     </section>
     <WellnessConsultantSection />
-    <GiftCertificateSection />
+    <GiftCertificateSection voucherFromLink={search.voucher} />
     </>
   );
 }
 
 const STRIPE_GIFT_LINK_60 = "https://buy.stripe.com/cNieVegwKc9G4V09XV1Jm0i";
 const STRIPE_GIFT_LINK_90 = "https://buy.stripe.com/00wfZi94i7Tqdrw1rp1Jm0n";
+const VOUCHER_STORAGE_KEY = "ih-gift-voucher";
 
-function GiftCertificateSection() {
+type VoucherState =
+  | { step: "form" }
+  | { step: "pending"; id: string; checkoutUrl: string }
+  | { step: "paid"; id: string; info: VoucherStatus; file: Blob | null; previewUrl: string | null };
+
+function checkoutUrlFor(id: string, duration: string | number, email?: string) {
+  const link = String(duration) === "90" ? STRIPE_GIFT_LINK_90 : STRIPE_GIFT_LINK_60;
+  const params = new URLSearchParams({ client_reference_id: id });
+  if (email) params.set("prefilled_email", email);
+  return `${link}?${params.toString()}`;
+}
+
+function GiftCertificateSection({ voucherFromLink }: { voucherFromLink?: string | undefined }) {
   const [form, setForm] = useState({
     purchaserName: "",
     purchaserEmail: "",
@@ -200,32 +215,71 @@ function GiftCertificateSection() {
     duration: "60" as "60" | "90",
   });
   const [submitting, setSubmitting] = useState(false);
-  const [purchased, setPurchased] = useState(false);
+  const [voucher, setVoucher] = useState<VoucherState>({ step: "form" });
 
-  const certUrl = form.duration === "90" ? "/media/gift-certificate-90.jpg" : "/media/gift-certificate-60.jpg";
-  const certFilename = form.duration === "90"
-    ? "Iridescence-Healing-Gift-Voucher-90.jpg"
-    : "Iridescence-Healing-Gift-Voucher-60.jpg";
+  // Checks with the server; the voucher only unlocks once Stripe has confirmed payment.
+  const check = useCallback(async (id: string) => {
+    const info = await fetchVoucherStatus(id);
+    if (!info) {
+      window.localStorage.removeItem(VOUCHER_STORAGE_KEY);
+      setVoucher({ step: "form" });
+      return;
+    }
+    if (info.status !== "paid") {
+      setVoucher((v) => (v.step === "pending" && v.id === id ? v : { step: "pending", id, checkoutUrl: checkoutUrlFor(id, info.duration) }));
+      return;
+    }
+    setVoucher((v) => (v.step === "paid" && v.id === id ? v : { step: "paid", id, info, file: null, previewUrl: null }));
+    try {
+      const file = await renderVoucher(await fetchVoucherTemplate(id), {
+        recipientName: info.recipientName,
+        purchaserName: info.purchaserName,
+        code: info.code ?? "",
+      });
+      setVoucher({ step: "paid", id, info, file, previewUrl: URL.createObjectURL(file) });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not prepare your voucher — please refresh the page.");
+    }
+  }, []);
+
+  // Pick up a voucher from an emailed link, or one started earlier in this browser.
+  useEffect(() => {
+    const id = voucherFromLink || window.localStorage.getItem(VOUCHER_STORAGE_KEY);
+    if (id) check(id).catch(() => undefined);
+  }, [voucherFromLink, check]);
+
+  // While payment is outstanding, keep asking until Stripe confirms it.
+  const pendingId = voucher.step === "pending" ? voucher.id : null;
+  useEffect(() => {
+    if (!pendingId) return;
+    const timer = window.setInterval(() => check(pendingId).catch(() => undefined), 4000);
+    return () => window.clearInterval(timer);
+  }, [pendingId, check]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await submitLeadRequest({
-        email: form.purchaserEmail,
-        name: form.purchaserName,
-        source: `gift-certificate-${form.duration}`,
-      });
-      setPurchased(true);
-      const stripeLink = form.duration === "90" ? STRIPE_GIFT_LINK_90 : STRIPE_GIFT_LINK_60;
-      window.open(stripeLink, "_blank", "noopener,noreferrer");
-      toast.success("Opening secure checkout — your voucher will be ready below once payment is complete.");
+      const { id } = await createVoucherRequest(form);
+      window.localStorage.setItem(VOUCHER_STORAGE_KEY, id);
+      const checkoutUrl = checkoutUrlFor(id, form.duration, form.purchaserEmail);
+      setVoucher({ step: "pending", id, checkoutUrl });
+      window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+      toast.success("Opening secure checkout — your voucher unlocks here once payment is complete.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save your details — please try again.");
     } finally {
       setSubmitting(false);
     }
   }
+
+  function startOver() {
+    window.localStorage.removeItem(VOUCHER_STORAGE_KEY);
+    setVoucher({ step: "form" });
+  }
+
+  const shownDuration = voucher.step === "paid" ? String(voucher.info.duration) : form.duration;
+  const sampleUrl = shownDuration === "90" ? "/media/gift-voucher-sample-90.jpg" : "/media/gift-voucher-sample-60.jpg";
 
   return (
     <section id="gift-certificates" className="mx-auto max-w-5xl px-5 sm:px-8 pb-20">
@@ -239,6 +293,7 @@ function GiftCertificateSection() {
             Purchase a 60 or 90 minute gift voucher for any session of their choice — Reiki & Sound or Breath & Yoga. After checkout, your personalized voucher is ready to download right here.
           </p>
 
+          {voucher.step === "form" && (
           <form onSubmit={onSubmit} className="mt-4 space-y-3">
             <div className="grid sm:grid-cols-2 gap-3">
               <label className="block">
@@ -278,31 +333,70 @@ function GiftCertificateSection() {
               Payment is processed securely by Stripe. After paying, return to this page to download your voucher.
             </p>
           </form>
+          )}
 
-          {purchased && (
+          {voucher.step === "pending" && (
+            <div className="mt-6 rounded-2xl border border-primary/30 bg-iridescent p-5 text-sm" role="status">
+              <p className="font-medium inline-flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin" /> Waiting for your payment
+              </p>
+              <p className="mt-1 text-foreground/80">
+                Complete your payment in the Stripe window. This page unlocks your voucher by itself as soon as Stripe confirms it, and we'll also email you a link to download it.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href={voucher.checkoutUrl} target="_blank" rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground">
+                  Open Stripe checkout →
+                </a>
+                <button type="button" onClick={startOver}
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-xs font-medium text-primary">
+                  Start over
+                </button>
+              </div>
+            </div>
+          )}
+
+          {voucher.step === "paid" && (
             <div className="mt-6 rounded-2xl border border-primary/30 bg-iridescent p-5 text-sm">
               <p className="font-medium">Your voucher is ready.</p>
               <p className="mt-1 text-foreground/80">
-                Once Stripe confirms your payment, download your {form.duration}-minute gift voucher below and print or send it to {form.recipientName || "your recipient"}.
+                Thank you — your payment is confirmed. Download your {voucher.info.duration}-minute gift voucher below and print or send it to {voucher.info.recipientName || "your recipient"}.
               </p>
-              <a href={certUrl} download={certFilename}
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground">
-                Download {form.duration}-min voucher →
-              </a>
-              <a href={form.duration === "90" ? STRIPE_GIFT_LINK_90 : STRIPE_GIFT_LINK_60} target="_blank" rel="noreferrer"
-                className="mt-3 ml-2 inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-xs font-medium text-primary">
-                Re-open Stripe checkout
-              </a>
+              <p className="mt-1 text-foreground/80">Voucher no. {voucher.info.code}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" disabled={!voucher.file}
+                  onClick={() => {
+                    if (voucher.file) void deliverFile(voucher.file, `Iridescence-Healing-Gift-Voucher-${voucher.info.duration}.jpg`);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground disabled:opacity-60">
+                  {!voucher.file && <Loader2 className="h-4 w-4 animate-spin" />}
+                  Download {voucher.info.duration}-min voucher →
+                </button>
+                <button type="button" onClick={startOver}
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-xs font-medium text-primary">
+                  Buy another voucher
+                </button>
+              </div>
             </div>
           )}
         </div>
 
         <div className="bg-accent/40 p-4 sm:p-6 flex items-center justify-center">
-          <img
-            src={certUrl}
-            alt={`Iridescence Healing ${form.duration}-minute gift voucher preview`}
-            className="w-full max-w-md rounded-xl shadow-soft"
-          />
+          {voucher.step === "paid" && voucher.previewUrl ? (
+            <img
+              src={voucher.previewUrl}
+              alt={`Your ${voucher.info.duration}-minute Iridescence Healing gift voucher`}
+              className="w-full max-w-md rounded-xl shadow-soft"
+            />
+          ) : (
+            <img
+              src={sampleUrl}
+              alt={`Iridescence Healing ${shownDuration}-minute gift voucher preview`}
+              width={1100}
+              height={850}
+              className="w-full max-w-md rounded-xl shadow-soft"
+            />
+          )}
         </div>
       </div>
     </section>

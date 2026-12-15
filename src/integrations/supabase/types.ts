@@ -141,6 +141,52 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_vouchers: {
+        Row: {
+          amount_paid: number | null
+          code: string
+          created_at: string
+          currency: string | null
+          duration: number
+          id: string
+          paid_at: string | null
+          purchaser_email: string
+          purchaser_name: string
+          recipient_name: string | null
+          status: string
+          stripe_session_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paid?: number | null
+          code: string
+          created_at?: string
+          currency?: string | null
+          duration: number
+          id?: string
+          paid_at?: string | null
+          purchaser_email: string
+          purchaser_name: string
+          recipient_name?: string | null
+          status?: string
+          stripe_session_id?: string | null
+        }
+        Update: {
+          amount_paid?: number | null
+          code?: string
+          created_at?: string
+          currency?: string | null
+          duration?: number
+          id?: string
+          paid_at?: string | null
+          purchaser_email?: string
+          purchaser_name?: string
+          recipient_name?: string | null
+          status?: string
+          stripe_session_id?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           created_at: string

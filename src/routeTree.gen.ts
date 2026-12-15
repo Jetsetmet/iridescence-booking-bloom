@@ -44,6 +44,9 @@ import { Route as ApiPublicHooksMonthlyNewsletterRouteImport } from './routes/ap
 import { Route as ApiPublicHooksScheduleRetreatAnnouncementRouteImport } from './routes/api/public/hooks/schedule-retreat-announcement'
 import { Route as ApiPublicHooksWeeklyReportRouteImport } from './routes/api/public/hooks/weekly-report'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe/webhook'
+import { Route as ApiPublicVouchersCreateRouteImport } from './routes/api/public/vouchers/create'
+import { Route as ApiPublicVouchersStatusRouteImport } from './routes/api/public/vouchers/status'
+import { Route as ApiPublicVouchersTemplateRouteImport } from './routes/api/public/vouchers/template'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
@@ -227,6 +230,22 @@ const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
   path: '/api/public/stripe/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVouchersCreateRoute = ApiPublicVouchersCreateRouteImport.update({
+  id: '/api/public/vouchers/create',
+  path: '/api/public/vouchers/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVouchersStatusRoute = ApiPublicVouchersStatusRouteImport.update({
+  id: '/api/public/vouchers/status',
+  path: '/api/public/vouchers/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVouchersTemplateRoute =
+  ApiPublicVouchersTemplateRouteImport.update({
+    id: '/api/public/vouchers/template',
+    path: '/api/public/vouchers/template',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailQueueProcessRoute =
   LovableEmailQueueProcessRouteImport.update({
     id: '/lovable/email/queue/process',
@@ -282,6 +301,9 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/schedule-retreat-announcement': typeof ApiPublicHooksScheduleRetreatAnnouncementRoute
   '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
+  '/api/public/vouchers/create': typeof ApiPublicVouchersCreateRoute
+  '/api/public/vouchers/status': typeof ApiPublicVouchersStatusRoute
+  '/api/public/vouchers/template': typeof ApiPublicVouchersTemplateRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -322,6 +344,9 @@ export interface FileRoutesByTo {
   '/api/public/hooks/schedule-retreat-announcement': typeof ApiPublicHooksScheduleRetreatAnnouncementRoute
   '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
+  '/api/public/vouchers/create': typeof ApiPublicVouchersCreateRoute
+  '/api/public/vouchers/status': typeof ApiPublicVouchersStatusRoute
+  '/api/public/vouchers/template': typeof ApiPublicVouchersTemplateRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -363,6 +388,9 @@ export interface FileRoutesById {
   '/api/public/hooks/schedule-retreat-announcement': typeof ApiPublicHooksScheduleRetreatAnnouncementRoute
   '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
+  '/api/public/vouchers/create': typeof ApiPublicVouchersCreateRoute
+  '/api/public/vouchers/status': typeof ApiPublicVouchersStatusRoute
+  '/api/public/vouchers/template': typeof ApiPublicVouchersTemplateRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -405,6 +433,9 @@ export interface FileRouteTypes {
     | '/api/public/hooks/schedule-retreat-announcement'
     | '/api/public/hooks/weekly-report'
     | '/api/public/stripe/webhook'
+    | '/api/public/vouchers/create'
+    | '/api/public/vouchers/status'
+    | '/api/public/vouchers/template'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -445,6 +476,9 @@ export interface FileRouteTypes {
     | '/api/public/hooks/schedule-retreat-announcement'
     | '/api/public/hooks/weekly-report'
     | '/api/public/stripe/webhook'
+    | '/api/public/vouchers/create'
+    | '/api/public/vouchers/status'
+    | '/api/public/vouchers/template'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -485,6 +519,9 @@ export interface FileRouteTypes {
     | '/api/public/hooks/schedule-retreat-announcement'
     | '/api/public/hooks/weekly-report'
     | '/api/public/stripe/webhook'
+    | '/api/public/vouchers/create'
+    | '/api/public/vouchers/status'
+    | '/api/public/vouchers/template'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -526,6 +563,9 @@ export interface RootRouteChildren {
   ApiPublicHooksScheduleRetreatAnnouncementRoute: typeof ApiPublicHooksScheduleRetreatAnnouncementRoute
   ApiPublicHooksWeeklyReportRoute: typeof ApiPublicHooksWeeklyReportRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
+  ApiPublicVouchersCreateRoute: typeof ApiPublicVouchersCreateRoute
+  ApiPublicVouchersStatusRoute: typeof ApiPublicVouchersStatusRoute
+  ApiPublicVouchersTemplateRoute: typeof ApiPublicVouchersTemplateRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
@@ -778,6 +818,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/vouchers/create': {
+      id: '/api/public/vouchers/create'
+      path: '/api/public/vouchers/create'
+      fullPath: '/api/public/vouchers/create'
+      preLoaderRoute: typeof ApiPublicVouchersCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/vouchers/status': {
+      id: '/api/public/vouchers/status'
+      path: '/api/public/vouchers/status'
+      fullPath: '/api/public/vouchers/status'
+      preLoaderRoute: typeof ApiPublicVouchersStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/vouchers/template': {
+      id: '/api/public/vouchers/template'
+      path: '/api/public/vouchers/template'
+      fullPath: '/api/public/vouchers/template'
+      preLoaderRoute: typeof ApiPublicVouchersTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/queue/process': {
       id: '/lovable/email/queue/process'
       path: '/lovable/email/queue/process'
@@ -839,6 +900,9 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicHooksScheduleRetreatAnnouncementRoute,
   ApiPublicHooksWeeklyReportRoute: ApiPublicHooksWeeklyReportRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
+  ApiPublicVouchersCreateRoute: ApiPublicVouchersCreateRoute,
+  ApiPublicVouchersStatusRoute: ApiPublicVouchersStatusRoute,
+  ApiPublicVouchersTemplateRoute: ApiPublicVouchersTemplateRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,
