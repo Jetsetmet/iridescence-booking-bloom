@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { isMeditationSignup } from "./meditation";
 import type { BookingInput, LeadInput, QuizInput } from "./funnel.schemas";
 
 // Use the publishable key for public form inserts. RLS policies allow public
@@ -19,9 +20,29 @@ function getPublicClient() {
 export async function submitLeadData(data: LeadInput) {
   const { syncToMailchimp } = await import("./mailchimp.server");
   const { notifyOwner } = await import("./email/notify-owner.server");
-  const { error } = await getPublicClient()
-    .from("leads")
-    .insert({ email: data.email, name: data.name ?? null, source: data.source });
+
+  // A meditation signup is owed the meditation email. The site sends it from the
+  // one shared email template and tells the database it has done so; if queueing
+  // fails, the row is left unmarked so the database's own fallback email goes out.
+  let meditationEmailQueued = false;
+  const leadId = crypto.randomUUID();
+  if (isMeditationSignup(data.source)) {
+    const { enqueueNotification } = await import("./email/enqueue-notification.server");
+    meditationEmailQueued = await enqueueNotification(
+      "lead-magnet",
+      { name: data.name ?? "" },
+      data.email,
+      `lead-magnet-${leadId}`,
+    ).catch(() => false);
+  }
+
+  const { error } = await getPublicClient().from("leads").insert({
+    id: leadId,
+    email: data.email,
+    name: data.name ?? null,
+    source: data.source,
+    meditation_email_by_app: meditationEmailQueued,
+  });
 
   if (error && !error.message.includes("duplicate")) {
     console.error("submitLead insert failed", error);
@@ -34,8 +55,6 @@ export async function submitLeadData(data: LeadInput) {
     console.error("submitLead mailchimp failed", e);
   }
 
-  // The meditation email itself is also backed by a database trigger for the
-  // meditation sources, so live and preview keep behaving the same after deploys.
   await notifyOwner("lead-notification", {
     name: data.name ?? "",
     email: data.email,

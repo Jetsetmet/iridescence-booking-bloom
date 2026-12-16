@@ -29,6 +29,7 @@ const searchSchema = z.object({
   event: z.string().optional(),
   voucher: z.string().optional(),
 });
+import { checkoutUrl } from "@/lib/stripe-bookings";
 
 export const Route = createFileRoute("/book")({
   head: () => pageHead("/book"),
@@ -191,8 +192,6 @@ function Book() {
   );
 }
 
-const STRIPE_GIFT_LINK_60 = "https://buy.stripe.com/cNieVegwKc9G4V09XV1Jm0i";
-const STRIPE_GIFT_LINK_90 = "https://buy.stripe.com/00wfZi94i7Tqdrw1rp1Jm0n";
 const VOUCHER_STORAGE_KEY = "ih-gift-voucher";
 
 type VoucherState =
@@ -201,7 +200,7 @@ type VoucherState =
   | { step: "paid"; id: string; info: VoucherStatus; file: Blob | null; previewUrl: string | null };
 
 function checkoutUrlFor(id: string, duration: string | number, email?: string) {
-  const link = String(duration) === "90" ? STRIPE_GIFT_LINK_90 : STRIPE_GIFT_LINK_60;
+  const link = checkoutUrl(String(duration) === "90" ? "giftVoucher90" : "giftVoucher60");
   const params = new URLSearchParams({ client_reference_id: id });
   if (email) params.set("prefilled_email", email);
   return `${link}?${params.toString()}`;

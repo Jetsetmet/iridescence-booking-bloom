@@ -18,3 +18,8 @@
 - [x] Audit all existing public pages and research service keywords without visible changes.
 - [x] Implement per-page metadata, business/service/event/product schema, sitemap and crawl directives.
 - [x] Verify preservation, sitemap, SEO and existing booking/enquiry navigation; deliver complete report.
+
+- [x] Retry missing Stripe confirmation emails per payment without repeating ones already queued.
+- [x] One shared list for Stripe checkout links, link ids and confirmation wording.
+- [x] One shared definition for the free meditation video, signup sources and email.
+- [ ] After the shared meditation email is published: remove the old database meditation email (trigger) and show the visitor an error if the email cannot be queued. Waits on Met's OK to publish.

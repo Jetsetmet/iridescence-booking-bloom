@@ -31,26 +31,30 @@ function generateToken(): string {
  * Enqueue a transactional notification email directly from a server function,
  * bypassing the JWT-protected /lovable/email/transactional/send route.
  * Use only for templates with a fixed `to` recipient (owner notifications).
+ *
+ * Returns true once the email is in the queue (or the recipient has opted out,
+ * so there is nothing to send), and false when it could not be queued.
+ * Pass a stable `messageId` when the same email may be attempted more than once.
  */
 export async function enqueueNotification(
   templateName: string,
   templateData: Record<string, any> = {},
   recipientOverride?: string,
-): Promise<void> {
+  messageId: string = crypto.randomUUID(),
+): Promise<boolean> {
   const template = TEMPLATES[templateName]
   if (!template) {
     console.error('enqueueNotification: template not found', { templateName })
-    return
+    return false
   }
   const recipient = template.to ?? recipientOverride
   if (!recipient) {
     console.error('enqueueNotification: no recipient', { templateName })
-    return
+    return false
   }
 
   try {
     const supabase = getClient()
-    const messageId = crypto.randomUUID()
     const normalizedEmail = recipient.toLowerCase()
 
     // Suppression check
@@ -61,7 +65,7 @@ export async function enqueueNotification(
       .maybeSingle()
     if (suppressed) {
       console.log('enqueueNotification: recipient suppressed', { templateName })
-      return
+      return true
     }
 
     // Unsubscribe token (reuse or create)
@@ -123,9 +127,12 @@ export async function enqueueNotification(
     })
     if (error) {
       console.error('enqueueNotification: enqueue failed', { templateName, error })
+      return false
     }
+    return true
   } catch (err) {
     // Never let notification failures break the user-facing submission
     console.error('enqueueNotification: unexpected error', { templateName, err })
+    return false
   }
 }

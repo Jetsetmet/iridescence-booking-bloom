@@ -12,6 +12,7 @@ import {
   Text,
 } from '@react-email/components'
 import type { TemplateEntry } from './registry'
+import { checkoutUrl } from '@/lib/stripe-bookings'
 
 const Email = () => (
   <Html lang="en" dir="ltr">
@@ -74,7 +75,7 @@ const Email = () => (
           <Button href="mailto:info@iridescencehealing.com?subject=Reserving%20my%20spot%20%E2%80%94%20Resonance%20%26%20Remembrance%20Retreat" style={cta}>
             Reserve your spot
           </Button>
-          <Button href="https://buy.stripe.com/00w3cwdky7Tq1IOc631Jm0m" style={cta}>
+          <Button href={checkoutUrl("istanbulRetreat")} style={cta}>
             Confirm & pay
           </Button>
           <Text style={eventMeta}>Full cancellation available up to 3 months before the retreat date.</Text>

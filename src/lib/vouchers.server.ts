@@ -44,13 +44,13 @@ export async function getVoucher(id: string): Promise<Voucher | null> {
 }
 
 /**
- * Marks a voucher paid from a verified Stripe checkout.
- * `firstTime` is false when Stripe repeats a notice for an already-paid voucher.
+ * Marks a voucher paid from a verified Stripe checkout. Repeating it for an
+ * already-paid voucher changes nothing and returns the voucher as it stands.
  */
 export async function markVoucherPaid(
   id: string,
   payment: { amount: number; currency: string; sessionId: string },
-): Promise<{ voucher: Voucher; firstTime: boolean } | null> {
+): Promise<{ voucher: Voucher } | null> {
   const supabase = getClient();
   const { data, error } = await supabase
     .from("gift_vouchers")
@@ -66,9 +66,9 @@ export async function markVoucherPaid(
     .select("*")
     .maybeSingle();
   if (error) throw new Error(`markVoucherPaid failed: ${error.message}`);
-  if (data) return { voucher: data, firstTime: true };
+  if (data) return { voucher: data };
   const existing = await getVoucher(id);
-  return existing ? { voucher: existing, firstTime: false } : null;
+  return existing ? { voucher: existing } : null;
 }
 
 export async function downloadVoucherTemplate(duration: number): Promise<Blob> {

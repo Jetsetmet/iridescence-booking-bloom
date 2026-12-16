@@ -2,9 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
 import { bookingName } from "@/lib/stripe-bookings";
 import { voucherDownloadUrl, voucherId } from "@/lib/voucher";
+import type { PaymentEmail } from "@/lib/payment-email-store.server";
 
 /** Met's inbox — receives a copy of every customer booking confirmation. */
 const OWNER_COPY_EMAIL = "met@iridescencehealing.com";
+/** Where the plain "a payment came in" notice goes. */
+const OWNER_NOTICE_EMAIL = "info@iridescencehealing.com";
 
 /**
  * Stripe webhook endpoint for paid event bookings.
@@ -84,8 +87,6 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
                 sessionId: session.id ?? "",
               });
               if (result) {
-                // Stripe repeated a notice we already handled: don't email twice.
-                if (!result.firstTime) return new Response("ok", { status: 200 });
                 const v = result.voucher;
                 eventName = `${v.duration}-minute gift voucher${v.recipient_name ? ` for ${v.recipient_name}` : ""}`;
                 voucherBuyerEmail = v.purchaser_email;
@@ -102,48 +103,66 @@ export const Route = createFileRoute("/api/public/stripe/webhook")({
 
           const customerEmail: string =
             customer.email ?? session.customer_email ?? voucherBuyerEmail;
+          const confirmation = {
+            customer_name: customer.name ?? "",
+            amount_total: amount,
+            currency,
+            event_name: eventName,
+            ...voucherData,
+          };
 
+          // The emails this payment owes. They are recorded against the payment,
+          // so a repeated notice sends only the ones still missing.
+          const emails: PaymentEmail[] = [
+            {
+              kind: "owner-notice",
+              templateName: "stripe-payment-notification",
+              recipient: OWNER_NOTICE_EMAIL,
+              templateData: {
+                customer_email: customerEmail,
+                customer_name: customer.name ?? "",
+                amount_total: amount,
+                currency,
+                event_name: voucherData["voucher_code"]
+                  ? `${eventName} (voucher no. ${voucherData["voucher_code"]})`
+                  : eventName,
+                payment_status: paymentStatus,
+              },
+            },
+            // The customer's booking confirmation with the amount paid.
+            ...(customerEmail
+              ? [{
+                  kind: "customer",
+                  templateName: "booking-confirmation",
+                  recipient: customerEmail,
+                  templateData: confirmation,
+                }]
+              : []),
+            // Met's copy of the same confirmation.
+            {
+              kind: "owner-copy",
+              templateName: "booking-confirmation",
+              recipient: OWNER_COPY_EMAIL,
+              templateData: { ...confirmation, customer_email: customerEmail, copy_for_owner: true },
+            },
+          ];
+
+          const paymentRef: unknown = session.id ?? event.id;
+          if (typeof paymentRef !== "string" || !paymentRef) {
+            return new Response("Missing payment reference", { status: 400 });
+          }
+
+          // Anything but a clean result makes Stripe repeat the notice later,
+          // which retries only the emails that have not been queued yet.
           try {
-            const { notifyOwner } = await import("@/lib/email/notify-owner.server");
-            await notifyOwner("stripe-payment-notification", {
-              customer_email: customerEmail,
-              customer_name: customer.name ?? "",
-              amount_total: amount,
-              currency,
-              event_name: voucherData["voucher_code"]
-                ? `${eventName} (voucher no. ${voucherData["voucher_code"]})`
-                : eventName,
-              payment_status: paymentStatus,
-            });
-
-            // Send the customer their booking confirmation with the amount paid.
-            if (customerEmail) {
-              await notifyOwner(
-                "booking-confirmation",
-                {
-                  customer_name: customer.name ?? "",
-                  amount_total: amount,
-                  currency,
-                  event_name: eventName,
-                  ...voucherData,
-                },
-                customerEmail,
-              );
+            const { deliverPaymentEmails } = await import("@/lib/payment-emails.server");
+            if (!(await deliverPaymentEmails(paymentRef, emails))) {
+              console.error("stripe webhook: confirmation emails still owed", { paymentRef });
+              return new Response("Confirmation emails not queued yet", { status: 500 });
             }
-
-            // Send Met a copy of the same confirmation.
-            await notifyOwner("booking-confirmation", {
-              customer_name: customer.name ?? "",
-              customer_email: customerEmail,
-              amount_total: amount,
-              currency,
-              event_name: eventName,
-              ...voucherData,
-              copy_for_owner: true,
-            }, OWNER_COPY_EMAIL);
           } catch (err) {
-            console.error("stripe webhook: failed to send notification", err);
-            // Don't return an error to Stripe — we already accepted the event.
+            console.error("stripe webhook: failed to queue confirmation emails", err);
+            return new Response("Confirmation emails not queued yet", { status: 500 });
           }
         }
 

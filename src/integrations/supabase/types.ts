@@ -192,6 +192,7 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          meditation_email_by_app: boolean
           name: string | null
           source: string
         }
@@ -200,6 +201,7 @@ export type Database = {
           created_at?: string
           email: string
           id?: string
+          meditation_email_by_app?: boolean
           name?: string | null
           source?: string
         }
@@ -207,8 +209,52 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          meditation_email_by_app?: boolean
           name?: string | null
           source?: string
+        }
+        Relationships: []
+      }
+      payment_email_deliveries: {
+        Row: {
+          attempts: number
+          claimed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          payment_ref: string
+          queued_at: string | null
+          recipient: string
+          status: string
+          template_data: NonNullable<Json>
+          template_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          payment_ref: string
+          queued_at?: string | null
+          recipient: string
+          status?: string
+          template_data?: NonNullable<Json>
+          template_name: string
+        }
+        Update: {
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          payment_ref?: string
+          queued_at?: string | null
+          recipient?: string
+          status?: string
+          template_data?: NonNullable<Json>
+          template_name?: string
         }
         Relationships: []
       }

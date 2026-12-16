@@ -12,12 +12,12 @@ import {
   Text,
 } from '@react-email/components'
 import type { TemplateEntry } from './registry'
+import { MEDITATION_WATCH_URL } from '@/lib/meditation'
 
 interface Props {
   name?: string
 }
 
-const MEDITATION_URL = 'https://www.youtube.com/watch?v=FmXDAoPIr_0'
 
 const Email = ({ name = '' }: Props) => (
   <Html lang="en" dir="ltr">
@@ -32,7 +32,7 @@ const Email = ({ name = '' }: Props) => (
           or heaviness. Let Met hold you through every breath.
         </Text>
         <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={MEDITATION_URL} style={button}>
+          <Button href={MEDITATION_WATCH_URL} style={button}>
             Begin the practice
           </Button>
         </Section>

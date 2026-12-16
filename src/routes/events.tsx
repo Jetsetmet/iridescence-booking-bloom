@@ -5,6 +5,7 @@ import cacaoImg from "@/assets/cacao-ceremony.jpg";
 import heroImg from "@/assets/breathwork-event.jpg";
 import breathYogaHero from "@/assets/breath-yoga-hero.jpg";
 import { Calendar, MapPin, ArrowRight, CreditCard } from "lucide-react";
+import { checkoutUrl } from "@/lib/stripe-bookings";
 
 export const Route = createFileRoute("/events")({
   head: () => pageHead("/events", { extraSchema: eventSchemas(events) }),
@@ -18,7 +19,7 @@ const events = [
     loc: "Online from anywhere · $25",
     blurb: "An hour of guided breath to soften the chest, move stuck emotion and meet yourself in stillness — from wherever you are.",
     img: heroImg, offering: "Breath & Yoga",
-    price: "$25", payUrl: "https://buy.stripe.com/bJe9AU0xMc9G7388TR1Jm0j",
+    price: "$25", payUrl: checkoutUrl("breathworkJourney"),
   },
   {
     date: "Wednesday, January 13", time: "6:30 PM",
@@ -26,7 +27,7 @@ const events = [
     loc: "An intimate uptown sanctuary · address shared once your spot is held · only a few cushions left · $40",
     blurb: "Ceremonial cacao, gentle sharing and a quiet space to remember what your heart already knows.",
     img: cacaoImg, offering: "Cacao Ceremony",
-    price: "$40", payUrl: "https://buy.stripe.com/00w00kcgu7Tq1IO5HF1Jm0k",
+    price: "$40", payUrl: checkoutUrl("cacaoHeartCircle"),
   },
   // Full Moon Lunar Eclipse Sound Bath — hidden until next date is confirmed.
   // {
@@ -35,7 +36,7 @@ const events = [
   //   loc: "A hidden New Orleans space · address shared once your spot is held · only a few cushions left · $40",
   //   blurb: "Lie back as crystal bowls, chimes and gong wash through the body and invite the nervous system home.",
   //   img: moonImg, offering: "Reiki & Sound",
-  //   price: "$40", payUrl: "https://buy.stripe.com/00w6oI5S66Pm87c8TR1Jm0l",
+  //   price: "$40", payUrl: checkoutUrl("fullMoonSoundBath"),
   // },
   {
     date: "Every Saturday", time: "9:30 AM",

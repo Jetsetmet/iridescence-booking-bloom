@@ -6,6 +6,7 @@ import heroImg from "@/assets/costa-rica-waterfall.jpg";
 import natureImg from "@/assets/costa-rica-ocean-sunset.jpg";
 import { SQUARE_URL } from "@/lib/booking";
 // MexicoRetreat hidden on request — component kept at src/components/site/MexicoRetreat.tsx
+import { checkoutUrl } from "@/lib/stripe-bookings";
 
 export const Route = createFileRoute("/retreats")({
   head: () => pageHead("/retreats"),
@@ -85,7 +86,7 @@ function Retreats() {
             {[
               {
                 room: "Shared room",
-                stripe: "https://buy.stripe.com/14A5kE94ia1ydrwc631Jm0o",
+                stripe: checkoutUrl("alacatiSharedRoom"),
                 tiers: [
                   { price: "$2,800", note: "Book by November 1, 2026" },
                   { price: "$2,900", note: "Nov 1, 2026 – Feb 1, 2027" },
@@ -94,7 +95,7 @@ function Retreats() {
               },
               {
                 room: "Single room",
-                stripe: "https://buy.stripe.com/3cI3cwgwK1v2drw0nl1Jm0q",
+                stripe: checkoutUrl("alacatiSingleRoom"),
                 tiers: [
                   { price: "$3,300", note: "Book by November 1, 2026" },
                   { price: "$3,400", note: "Nov 1, 2026 – Feb 1, 2027" },
@@ -177,7 +178,7 @@ function Retreats() {
             Reserve your place with a deposit per person — the remaining balance is due before the retreat. Your deposit is fully applied to your total, and room rates follow the tiers above.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="https://buy.stripe.com/7sY7sM2FUflS9bgda71Jm0r" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-soft">
+            <a href={checkoutUrl("alacatiDeposit")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-soft">
               Pay deposit <ArrowRight className="h-4 w-4" />
             </a>
             <Link
@@ -316,7 +317,7 @@ function Retreats() {
               <a href="mailto:info@iridescencehealing.com?subject=Reserving%20my%20spot%20%E2%80%94%20Resonance%20%26%20Remembrance%20Retreat" className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/70 px-7 py-3.5 text-sm font-medium text-primary hover:bg-accent">
                 Reserve your spot <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="https://buy.stripe.com/00w3cwdky7Tq1IOc631Jm0m" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-soft">
+              <a href={checkoutUrl("istanbulRetreat")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-soft">
                 Confirm & pay <ArrowRight className="h-4 w-4" />
               </a>
               <a href="/resonance-remembrance-2027.pdf" target="_blank" rel="noopener noreferrer" download className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-7 py-3.5 text-sm font-medium hover:bg-accent">
@@ -506,8 +507,8 @@ function Retreats() {
         <h2 className="mt-2 font-display text-3xl">Retreat investment</h2>
         <ul className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card/50">
           {[
-            { label: "Resonance & Remembrance", duration: "June 9–15, 2026 · Istanbul & Cappadocia", price: "$4,200 per person", href: "https://buy.stripe.com/00w3cwdky7Tq1IOc631Jm0m" },
-            { label: "Whispers of the Ancient Shores", duration: "1–7 June 2027 · Alaçatı, Türkiye", price: "From $2,800 pp", href: "https://buy.stripe.com/14A5kE94ia1ydrwc631Jm0o" },
+            { label: "Resonance & Remembrance", duration: "June 9–15, 2026 · Istanbul & Cappadocia", price: "$4,200 per person", href: checkoutUrl("istanbulRetreat") },
+            { label: "Whispers of the Ancient Shores", duration: "1–7 June 2027 · Alaçatı, Türkiye", price: "From $2,800 pp", href: checkoutUrl("alacatiSharedRoom") },
             { label: "4-Day Oneness Spiritual Emergence", duration: "Private · Costa Rica", price: "Varies" },
           ].map((t, i) => (
             <li key={i} className="flex items-baseline justify-between gap-4 px-5 py-4">

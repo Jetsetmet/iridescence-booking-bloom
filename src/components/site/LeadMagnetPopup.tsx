@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { submitLeadRequest } from "@/lib/funnel-api";
+import { MEDITATION_EMBED_URL, MEDITATION_SIGNUP } from "@/lib/meditation";
 import { X, Triangle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -35,7 +36,7 @@ export function LeadMagnetPopup() {
     e.preventDefault();
     setLoading(true);
     try {
-      await submitLeadRequest({ email, name: name || undefined, source: "lead_magnet" });
+      await submitLeadRequest({ email, name: name || undefined, source: MEDITATION_SIGNUP.popup });
       setDone(true);
       if (typeof window !== "undefined") localStorage.setItem(STORAGE_KEY, "1");
       toast.success("Check your inbox — your meditation is on the way ✨");
@@ -66,7 +67,7 @@ export function LeadMagnetPopup() {
             <div className="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-border">
               <iframe
                 className="h-full w-full"
-                src="https://www.youtube.com/embed/FmXDAoPIr_0?rel=0"
+                src={MEDITATION_EMBED_URL}
                 title="Heart-opening meditation with Met"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

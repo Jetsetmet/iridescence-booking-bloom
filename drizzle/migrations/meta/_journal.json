@@ -15,6 +15,13 @@
       "when": 1797353052288,
       "tag": "0001_create_gift_vouchers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797439430093,
+      "tag": "0002_payment_email_deliveries_and_app_meditation_email",
+      "breakpoints": true
     }
   ]
 }

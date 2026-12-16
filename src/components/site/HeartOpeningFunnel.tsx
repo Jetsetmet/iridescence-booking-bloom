@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { submitLeadRequest } from "@/lib/funnel-api";
+import { MEDITATION_EMBED_URL, MEDITATION_SIGNUP } from "@/lib/meditation";
 import { Triangle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,7 +14,7 @@ export function HeartOpeningFunnel() {
     e.preventDefault();
     setLoading(true);
     try {
-      await submitLeadRequest({ email, name: name || undefined, source: "heart_opening_meditation" });
+      await submitLeadRequest({ email, name: name || undefined, source: MEDITATION_SIGNUP.page });
       setDone(true);
       toast.success("Your 11-minute meditation is on its way ✨");
     } catch {
@@ -53,7 +54,7 @@ export function HeartOpeningFunnel() {
               <div className="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-border">
                 <iframe
                   className="h-full w-full"
-                  src="https://www.youtube.com/embed/FmXDAoPIr_0?rel=0"
+                  src={MEDITATION_EMBED_URL}
                   title="Heart-opening meditation with Met"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
