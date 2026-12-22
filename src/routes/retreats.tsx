@@ -48,8 +48,8 @@ function Retreats() {
           <img
             src="/media/whispers-poster-2027.png"
             alt="Whispers of the Ancient Shores — Yoga & Sound Healing Retreat in Alaçatı, Türkiye, 1–7 June 2027 with Met Salih & Tara Loftis"
-            width={1700}
-            height={2200}
+            width={1086}
+            height={1448}
             loading="eager"
             decoding="async"
             fetchPriority="high"
