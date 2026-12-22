@@ -7,6 +7,12 @@ import natureImg from "@/assets/costa-rica-ocean-sunset.jpg";
 import { SQUARE_URL } from "@/lib/booking";
 // MexicoRetreat hidden on request — component kept at src/components/site/MexicoRetreat.tsx
 import { checkoutUrl } from "@/lib/stripe-bookings";
+import villaPool from "@/assets/alacati-villa-pool.jpg.asset.json";
+import villaGarden from "@/assets/alacati-villa-garden.jpg.asset.json";
+import villaLounge from "@/assets/alacati-villa-lounge.jpg.asset.json";
+import villaPoolside from "@/assets/alacati-villa-poolside.jpg.asset.json";
+import villaOverview from "@/assets/alacati-villa-overview.jpg.asset.json";
+import villaExterior from "@/assets/alacati-villa-exterior.jpg.asset.json";
 
 export const Route = createFileRoute("/retreats")({
   head: () => pageHead("/retreats"),
@@ -52,7 +58,7 @@ function Retreats() {
           <div className="order-1 lg:order-2">
             <div className="flex items-center gap-2">
               <Triangle className="h-5 w-5 text-primary" />
-              <p className="text-xs uppercase tracking-[0.2em] text-primary/80">1–7 June, 2027 · Alaçatı, Türkiye</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-primary/80">1–7 June, 2027 · Çeşme / Alaçatı, Türkiye</p>
             </div>
             <h2 className="mt-3 font-display text-4xl">Whispers of the Ancient Shores</h2>
             <p className="mt-2 text-sm text-muted-foreground">A Yoga & Sound Healing Retreat with Met Salih & Tara Loftis · From $2,800 per person</p>
@@ -76,6 +82,35 @@ function Retreats() {
             <p className="mt-3 text-base text-muted-foreground">More info: <a href="tel:+15043453444" className="font-medium underline decoration-dotted underline-offset-4 hover:text-foreground">+1 504 345 3444</a></p>
           </div>
           </div>
+
+          <section aria-labelledby="alacati-villa-heading" className="mt-12 border-t border-border pt-10">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary/80">Your retreat home · Çeşme / Alaçatı</p>
+            <h3 id="alacati-villa-heading" className="mt-2 font-display text-3xl">A private villa by the beach</h3>
+            <p className="mt-4 max-w-3xl text-foreground/80 leading-relaxed">
+              Stay in a private villa with a pool, garden, sauna and gym, with privacy and space to rest and reconnect. The beach is just a 4-minute walk away.
+            </p>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { asset: villaPool, alt: "Private Alaçatı villa with swimming pool and garden", width: 1440, height: 960 },
+                { asset: villaGarden, alt: "Villa garden with colourful cushions and outdoor seating", width: 1800, height: 1348 },
+                { asset: villaLounge, alt: "Covered villa lounge overlooking the garden", width: 1200, height: 800 },
+                { asset: villaPoolside, alt: "Poolside seating and shaded dining area at the villa", width: 1800, height: 1200 },
+                { asset: villaOverview, alt: "Aerial view of the private villa and its swimming pool", width: 1800, height: 1163 },
+                { asset: villaExterior, alt: "Villa exterior with private garden and pool", width: 1800, height: 1350 },
+              ].map((photo) => (
+                <img
+                  key={photo.asset.asset_id}
+                  src={`https://iridescence-booking-bloom.lovable.app${photo.asset.url}`}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover shadow-soft"
+                />
+              ))}
+            </div>
+          </section>
 
           <hr className="my-14 border-t border-border" />
 
@@ -139,7 +174,7 @@ function Retreats() {
             <div>
               <h3 className="font-display text-2xl">Your experience includes</h3>
               <ul className="mt-4 space-y-2 text-sm text-foreground/85 list-disc pl-5">
-                <li>6 nights accommodation in Alaçatı</li>
+                <li>6 nights accommodation in a private villa in Çeşme / Alaçatı</li>
                 <li>Daily hotel breakfast & selected dinners</li>
                 <li>Daily yoga & meditation</li>
                 <li>Sound healing journey & cacao ceremony</li>
