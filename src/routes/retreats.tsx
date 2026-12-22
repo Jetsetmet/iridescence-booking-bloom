@@ -87,7 +87,7 @@ function Retreats() {
             <p className="text-xs uppercase tracking-[0.2em] text-primary/80">Your retreat home · Çeşme / Alaçatı</p>
             <h3 id="alacati-villa-heading" className="mt-2 font-display text-3xl">A private villa by the beach</h3>
             <p className="mt-4 max-w-3xl text-foreground/80 leading-relaxed">
-              Stay in a private villa with a pool, garden, sauna and gym, with privacy and space to rest and reconnect. The beach is just a 4-minute walk away.
+              Our home for the week is a beautiful private villa in Çeşme / Alaçatı, with a pool, garden, sauna and gym—a peaceful little haven to unwind and feel at home. Just a four-minute walk from the beach, there’s privacy and space to enjoy slow mornings, sea air and lovely moments together.
             </p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
